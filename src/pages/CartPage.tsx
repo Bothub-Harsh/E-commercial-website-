@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Minus, Plus, Trash2, ArrowRight, ShoppingBag, Tag, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { formatCurrency } from '../utils/format';
+import { MagneticButton } from '../components/showroom/MagneticButton';
 
 export const CartPage: React.FC = () => {
   const {
@@ -270,13 +271,15 @@ export const CartPage: React.FC = () => {
               No payment methods or card details are collected on this storefront. Orders are submitted directly to our Bloomsbury dispatch desk.
             </p>
 
-            <Link
-              to="/checkout"
-              className="w-full h-13 py-4 bg-[#252522] hover:bg-[#263C32] text-[#F8F5EF] text-[11px] tracking-[0.2em] uppercase flex items-center justify-center gap-2 transition-colors"
-            >
-              Proceed to Checkout
-              <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
-            </Link>
+            <MagneticButton className="w-full">
+              <Link
+                to="/checkout"
+                className="w-full h-13 py-4 bg-[#252522] hover:bg-[#263C32] text-[#F8F5EF] text-[11px] tracking-[0.2em] uppercase flex items-center justify-center gap-2 transition-colors"
+              >
+                Proceed to Checkout
+                <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+              </Link>
+            </MagneticButton>
           </aside>
         </div>
       </div>

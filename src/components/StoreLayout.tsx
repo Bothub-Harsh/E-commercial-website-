@@ -6,10 +6,14 @@ import { CartDrawer } from './CartDrawer';
 import { SearchOverlay } from './SearchOverlay';
 import { QuickViewModal } from './QuickViewModal';
 import { ToastContainer } from './ToastContainer';
+import { CustomCursor } from './showroom/CustomCursor';
+import { ScrollProgressRail } from './showroom/ScrollProgressRail';
 
 export const StoreLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return (
     <div className="min-h-screen flex flex-col bg-[#F8F5EF] text-[#252522]">
+      <ScrollProgressRail />
+      <CustomCursor />
       <Header />
       <motion.main
         initial={{ opacity: 0 }}

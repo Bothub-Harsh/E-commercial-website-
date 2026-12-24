@@ -8,12 +8,15 @@ import {
   Star,
   ChevronDown,
   ZoomIn,
+  ZoomOut,
   X,
   Check,
   Truck,
   ShieldCheck,
   RotateCcw,
+  Maximize2,
 } from 'lucide-react';
+import { MagneticButton } from '../components/showroom/MagneticButton';
 import { useStore } from '../context/StoreContext';
 import { ProductCard } from '../components/ProductCard';
 import {
@@ -69,7 +72,9 @@ const ProductDetailContent: React.FC<{
     product.selectedDefaultFinish || product.finishes[0],
   );
   const [quantity, setQuantity] = useState(1);
-  const [zoomPos, setZoomPos] = useState<{ x: number; y: number } | null>(null);
+  const [zoomScale, setZoomScale] = useState<1 | 1.8 | 2.4>(1);
+  const [dragKey, setDragKey] = useState(0);
+  const [addedFeedback, setAddedFeedback] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [openAccordion, setOpenAccordion] = useState<string>('specs');
 
@@ -96,11 +101,18 @@ const ProductDetailContent: React.FC<{
   const outOfStock =
     product.availability === 'out_of_stock' && product.stock <= 0;
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    setZoomPos({ x, y });
+  const cycleZoom = () => {
+    setZoomScale((prev) => {
+      const next = prev === 1 ? 1.8 : prev === 1.8 ? 2.4 : 1;
+      if (next === 1) setDragKey((k) => k + 1);
+      return next;
+    });
+  };
+
+  const handleAddToBag = () => {
+    addToCart(product.id, quantity, selectedFinish, true);
+    setAddedFeedback(true);
+    window.setTimeout(() => setAddedFeedback(false), 1600);
   };
 
   const handleReviewSubmit = (e: React.FormEvent) => {
@@ -197,7 +209,11 @@ const ProductDetailContent: React.FC<{
                 <button
                   key={img}
                   type="button"
-                  onClick={() => setActiveImage(i)}
+                  onClick={() => {
+                    setActiveImage(i);
+                    setZoomScale(1);
+                    setDragKey((k) => k + 1);
+                  }}
                   aria-label={`View image ${i + 1}`}
                   className={`relative aspect-[3/4] w-16 sm:w-full shrink-0 overflow-hidden bg-[#EDE6D7] border transition-colors ${
                     activeImage === i
@@ -210,46 +226,72 @@ const ProductDetailContent: React.FC<{
               ))}
             </div>
 
-            {/* Primary Zoomable Image */}
+            {/* Primary Interactive Zoom & Drag-to-Pan Stage */}
             <div className="flex-1">
               <div
-                onMouseMove={handleMouseMove}
-                onMouseLeave={() => setZoomPos(null)}
-                onClick={() => setLightboxOpen(true)}
-                className="relative aspect-[3/4] w-full overflow-hidden bg-[#EDE6D7] border border-[#DDD5C4] cursor-zoom-in group"
+                data-cursor={zoomScale > 1 ? 'drag' : 'explore'}
+                className="relative aspect-[3/4] w-full overflow-hidden bg-[#EDE6D7] border border-[#DDD5C4] group"
               >
-                <img
-                  src={product.images[activeImage] ?? product.images[0]}
-                  alt={product.name}
-                  className="w-full h-full object-cover transition-transform duration-300 ease-out"
-                  style={
-                    zoomPos
-                      ? {
-                          transform: 'scale(1.85)',
-                          transformOrigin: `${zoomPos.x}% ${zoomPos.y}%`,
-                        }
-                      : undefined
-                  }
-                />
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={`${activeImage}-${dragKey}`}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.35 }}
+                    drag={zoomScale > 1}
+                    dragConstraints={{ left: -260, right: 260, top: -320, bottom: 320 }}
+                    dragElastic={0.08}
+                    className={`w-full h-full ${
+                      zoomScale > 1 ? 'cursor-grab active:cursor-grabbing touch-none' : 'cursor-zoom-in'
+                    }`}
+                    onDoubleClick={cycleZoom}
+                  >
+                    <motion.img
+                      src={product.images[activeImage] ?? product.images[0]}
+                      alt={product.name}
+                      draggable={false}
+                      animate={{ scale: zoomScale }}
+                      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                      className="w-full h-full object-cover select-none"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+
                 {product.badge && (
                   <span className="absolute top-4 left-4 px-3 py-1 bg-[#263C32] text-[#F8F5EF] text-[10px] tracking-[0.16em] uppercase pointer-events-none">
                     {product.badge}
                   </span>
                 )}
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setLightboxOpen(true);
-                  }}
-                  aria-label="Open full-screen image view"
-                  className="absolute bottom-4 right-4 w-10 h-10 bg-[#F8F5EF]/90 border border-[#C9BFAA] flex items-center justify-center text-[#252522] hover:bg-[#FFFFFF] transition-colors"
-                >
-                  <ZoomIn className="w-4 h-4" strokeWidth={1.4} />
-                </button>
+
+                <div className="absolute bottom-4 right-4 flex items-center gap-2 z-10">
+                  <button
+                    type="button"
+                    onClick={cycleZoom}
+                    aria-label={zoomScale > 1 ? 'Cycle zoom level' : 'Zoom in image'}
+                    className="h-10 px-3 bg-[#F8F5EF]/94 border border-[#C9BFAA] flex items-center gap-1.5 text-[#252522] hover:bg-[#FFFFFF] text-[10px] tracking-[0.14em] uppercase transition-colors"
+                  >
+                    {zoomScale >= 2.4 ? (
+                      <ZoomOut className="w-3.5 h-3.5" strokeWidth={1.4} />
+                    ) : (
+                      <ZoomIn className="w-3.5 h-3.5" strokeWidth={1.4} />
+                    )}
+                    <span className="tabular-nums">{zoomScale.toFixed(1)}×</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLightboxOpen(true)}
+                    aria-label="Open full-screen image view"
+                    className="w-10 h-10 bg-[#F8F5EF]/94 border border-[#C9BFAA] flex items-center justify-center text-[#252522] hover:bg-[#FFFFFF] transition-colors"
+                  >
+                    <Maximize2 className="w-3.5 h-3.5" strokeWidth={1.4} />
+                  </button>
+                </div>
               </div>
-              <p className="text-[11px] text-[#858078] mt-3 tracking-[0.06em] hidden sm:block">
-                Hover image to inspect craft detail · Click to open gallery lightbox
+              <p className="text-[11px] text-[#858078] mt-3 tracking-[0.06em]">
+                {zoomScale > 1
+                  ? 'Drag image smoothly to pan across surface details · Tap zoom button to reset'
+                  : 'Double-click or use zoom control to inspect craft details · Drag when zoomed'}
               </p>
             </div>
           </div>
@@ -359,14 +401,31 @@ const ProductDetailContent: React.FC<{
                 </button>
               </div>
 
-              <button
-                type="button"
-                disabled={outOfStock}
-                onClick={() => addToCart(product.id, quantity, selectedFinish, true)}
-                className="flex-1 h-[52px] bg-[#252522] hover:bg-[#263C32] disabled:bg-[#858078] text-[#F8F5EF] text-[11px] tracking-[0.2em] uppercase transition-colors"
-              >
-                {outOfStock ? 'Currently Unavailable' : `Add to Bag — ${formatCurrency(product.price * quantity)}`}
-              </button>
+              <MagneticButton className="flex-1">
+                <button
+                  type="button"
+                  disabled={outOfStock}
+                  onClick={handleAddToBag}
+                  className={`w-full h-[52px] text-[#F8F5EF] text-[11px] tracking-[0.2em] uppercase transition-colors flex items-center justify-center gap-2 ${
+                    addedFeedback
+                      ? 'bg-[#263C32]'
+                      : outOfStock
+                        ? 'bg-[#858078]'
+                        : 'bg-[#252522] hover:bg-[#263C32]'
+                  }`}
+                >
+                  {addedFeedback ? (
+                    <>
+                      <Check className="w-4 h-4 text-[#B49A68]" strokeWidth={1.7} />
+                      Added to Bag
+                    </>
+                  ) : outOfStock ? (
+                    'Currently Unavailable'
+                  ) : (
+                    `Add to Bag — ${formatCurrency(product.price * quantity)}`
+                  )}
+                </button>
+              </MagneticButton>
 
               <button
                 type="button"

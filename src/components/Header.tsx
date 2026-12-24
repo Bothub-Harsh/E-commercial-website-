@@ -119,6 +119,18 @@ export const Header: React.FC = () => {
                 </Link>
 
                 <Link
+                  to="/#exploration-studio"
+                  onClick={() => {
+                    if (location.pathname === '/') {
+                      document.getElementById('exploration-studio')?.scrollIntoView({ behavior: 'smooth' });
+                    }
+                  }}
+                  className="text-[11px] tracking-[0.16em] uppercase text-[#252522] hover:text-[#263C32] transition-colors whitespace-nowrap"
+                >
+                  Studio
+                </Link>
+
+                <Link
                   to="/story"
                   className="text-[11px] tracking-[0.16em] uppercase text-[#252522] hover:text-[#263C32] transition-colors whitespace-nowrap"
                 >
