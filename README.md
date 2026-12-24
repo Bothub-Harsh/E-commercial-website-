@@ -2,223 +2,322 @@
 
 # VOLT & CORE
 
-### Interactive 3D Electronics Store & Admin Studio
+### Interactive 3D Electronics Store & Admin Studio — Developer & Deployment Guide
 
-*Spin a live 3D WebGL core. Hold and drag floating smartphones, laptops & audio gear. Compare specs side-by-side. Shop in INR (₹) with zero payment-gateway friction.*
+*Real-time **Three.js WebGL** · **Framer Motion** physics · **12 electronics categories** · **INR (₹)** pricing · Payment-free reservation checkout · Static AWS-ready SPA*
 
 [![React](https://img.shields.io/badge/React-19-4263FF?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5+-8B5CF6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Three.js](https://img.shields.io/badge/Three.js-WebGL_3D-171629?style=for-the-badge&logo=threedotjs&logoColor=C5F85C)](https://threejs.org/)
-[![Framer Motion](https://img.shields.io/badge/Framer_Motion-Physics-FF4FA3?style=for-the-badge&logo=framer&logoColor=white)](https://motion.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7-8B5CF6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-8-171629?style=for-the-badge&logo=vite&logoColor=C5F85C)](https://vite.dev/)
+[![Three.js](https://img.shields.io/badge/Three.js-WebGL-171629?style=for-the-badge&logo=threedotjs&logoColor=white)](https://threejs.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-4263FF?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Vite](https://img.shields.io/badge/Vite-8-8B5CF6?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
-[![AWS Ready](https://img.shields.io/badge/AWS-Amplify_%7C_S3_%2B_CloudFront-C5F85C?style=for-the-badge&logo=amazonaws&logoColor=171629)](#aws-deployment-map)
+[![AWS Ready](https://img.shields.io/badge/Deploy-Amplify_%7C_S3_%2B_CF_%7C_Docker-C5F85C?style=for-the-badge&logo=amazonaws&logoColor=171629)](#deployment-playbook-aws--static-hosts)
 
-**[Quick Start](#quick-start)** · **[Visual Maps](#instant-visual-overview)** · **[Pages](#pages--features-map)** · **[AWS Deploy](#aws-deployment-map)** · **[Folder Map](#project-folder-map)**
+**[Local Dev](#1-developer-quick-start)** · **[Architecture](#2-architecture--data-flow)** · **[Routes & API](#3-routes-state--data-contracts)** · **[Extending](#4-developer-recipes)** · **[AWS Deploy](#5-deployment-playbook-aws--static-hosts)** · **[Troubleshooting](#7-troubleshooting)**
 
 </div>
 
 ---
 
-## Instant Visual Overview
+## Executive Snapshot
 
-### At a Glance
-
-| Question | Answer |
+| Property | Value |
 | --- | --- |
-| **What is it?** | A bold, interactive 3D **electronics e-commerce store** spanning **12 tech categories** |
-| **Categories (12)** | Smartphones, Laptops, Tablets, Headphones & Earbuds, Smartwatches, Cameras, Gaming Accessories, Computer Accessories, Speakers, Smart Home, Monitors, Keyboards & Mice |
-| **What makes it unique?** | Live **Three.js 3D hero**, **hold-and-drag product cards**, **Drag Playground**, **multi-view hotspot inspector**, and **zoom/pan spec galleries** |
-| **Currency & Pricing** | **INR (`₹`)** with MRP strikethrough & automatic **`% OFF`** discount badges |
-| **Checkout type** | **Payment-free direct reservation** — delivery address only, zero card/gateway forms |
-| **Where is data saved?** | Browser **`localStorage`** (`volt_core_electronics_v1`) via `StoreContext.tsx` (no backend server required to run/deploy) |
-| **Promo code** | **`WELCOME10`** (10% off) · Free express shipping over **₹999** (editable in `/admin`) |
-| **Admin panel** | Built right in at **`/admin`** — electronics categories, brands, multi-image selector, specs editor, INR charts & CSV export |
+| **Application Name** | **VOLT & CORE** |
+| **Type** | Client-side React SPA (`dist/` static output — no runtime server required) |
+| **Domain** | Electronics e-commerce across **12 categories**, **14 seeded products**, **18 local images** |
+| **Currency & Rules** | **INR (`₹`)** via `en-IN` formatter · Free shipping **≥ ₹999** (`₹149` below) · Coupon **`WELCOME10`** (10% off) |
+| **Payment Processing** | **None (by design)** — direct reservation checkout collects delivery details only |
+| **State & Persistence** | React Context (`StoreContext.tsx`) persisted to `localStorage` key `volt_core_electronics_v1` |
+| **Admin Portal** | `/admin` (lazy-loaded) — KPIs, Recharts graphs, Product CRUD, multi-image picker, spec builder, Order ledger, CSV export |
+| **Bundle Performance** | `index` ~134 kB gz · `motion` ~57 kB gz · `three` ~136 kB gz *(lazy)* · `charts` + `Admin` ~136 kB gz *(lazy)* |
 
 ---
 
-### Website Sitemap (How Everything Connects)
+## 1. Developer Quick Start
 
-```mermaid
-flowchart TD
-    Home["/  Home — 3D Hero & Playground"] --> Shop["/shop  Full Catalog & Filters"]
-    Home --> Col["/collections/:slug  Curated Worlds"]
-    Home --> PDP["/product/:slug  Zoom, Pan & Reviews"]
-    Home --> Story["/story  Brand Story & Timeline"]
-    Home --> Wish["/wishlist  Saved Favorites"]
+### Prerequisites
 
-    Shop --> PDP
-    Col --> PDP
-    Wish --> Cart["/cart  Shopping Bag + WELCOME10"]
-    PDP --> Drawer["Slide-Over Cart Drawer"]
-    Drawer --> Cart
-    Cart --> Checkout["/checkout  Delivery Address Only (No Payment)"]
-    Checkout --> Confirm["/order-confirmation/:orderId  Printable Receipt"]
-
-    Home -.-> Admin["/admin  Atelier Admin Dashboard"]
-    Admin --> KPI["Overview & Recharts Graphs"]
-    Admin --> ProdCRUD["Add / Edit / Delete Products"]
-    Admin --> Orders["Order Status & CSV Export"]
-    Admin --> Clients["Client Directory & Settings"]
-```
-
----
-
-### Shopping & Order Flow (No Payment Gateway)
-
-```mermaid
-sequenceDiagram
-    actor User
-    participant Store as Storefront UI
-    participant State as StoreContext (localStorage)
-    participant Admin as /admin Dashboard
-
-    User->>Store: Spin 3D hero / drag cards / inspect product
-    User->>Store: Click "Add to Bag" (optional WELCOME10 code)
-    Store->>State: Update cart & recalculate shipping ($350 free)
-    User->>Store: Submit delivery address on /checkout
-    Note over User,Store: Zero payment gateway or card fields
-    Store->>State: Create order, decrement stock & clear cart
-    State-->>User: Show printable receipt (/order-confirmation/:id)
-    State-->>Admin: Order appears live in Orders table & charts
-```
-
----
-
-### Frontend Architecture Map
-
-```mermaid
-flowchart LR
-    subgraph UI["Presentation Layer"]
-        Pages["Pages\nHome · Shop · PDP · Cart · Checkout · Admin"]
-        PG["Playground Suite\nThree.js · Drag · Tilt · Zoom · Reveals"]
-        Shell["Shared Shell\nHeader · Drawer · Search · QuickView · Footer"]
-    end
-
-    subgraph Core["State & Data Layer"]
-        Ctx["StoreContext.tsx\nCart · Wishlist · Orders · CRUD · Reviews"]
-        Seed["Seed Data\nproducts.ts · collections.ts · orders.ts"]
-        LS[("Browser localStorage")]
-    end
-
-    subgraph Assets["Static Assets (dist/)"]
-        Img["public/images/\n12 local studio & editorial JPGs"]
-        Chunks["Lazy-Loaded Chunks\nthree.js · recharts · AdminDashboard"]
-    end
-
-    Pages --> PG
-    Pages --> Shell
-    Pages --> Ctx
-    Shell --> Ctx
-    Seed --> Ctx
-    Ctx <--> LS
-    Pages --> Img
-    Pages -.-> Chunks
-```
-
----
-
-## Interactive Features Matrix
-
-| Feature | Where To Try It | What Happens |
+| Tool | Recommended Version | Notes |
 | --- | --- | --- |
-| **Live 3D WebGL Sculpture** | Hero & Editorial section | Drag to spin iridescent Three.js knot, lime/pink rings & floating shapes |
-| **Hold & Drag Floating Cards** | Hero & Floating Selections | Grab any product card smoothly (no ghost image) + **Reset** button |
-| **Drag Playground Arena** | Home → `#playground` | Move, rotate (`-45°` to `+45°`), scale (`0.8×`–`1.25×`), **Scatter**, presets (`Orbit`/`Cluster`/`Showcase`) |
-| **Multi-View Product Rotator** | Home → Multi-View Inspector | Drag horizontally across real photos, zoom `1.0×`–`1.8×`, click pulsing material hotspots |
-| **3D Tilt Product Cards** | Shop, Home & Related rows | Cursor-driven tilt, specular glow, alternate image hover, animated heart & `Added!` badge |
-| **Zoom & Drag-to-Pan Gallery** | `/product/:slug` | Double-click/button zoom (`1.0× → 1.8× → 2.4×`), drag to inspect textures, fullscreen lightbox |
-| **Magnetic Buttons & Scroll Rail** | Storefront-wide | Subtle pointer pull on key CTAs + gradient progress bar across the top edge |
-| **Live Search & Mega Menu** | Top Header | Instant catalog search overlay + animated collection dropdown + mobile drawer |
-| **Admin Analytics & CRUD** | `/admin` | Live KPIs, Recharts Area & Bar charts, product editor, order status drawer & CSV export |
+| **Node.js** | `20 LTS` or `24` | Verified on Node `v24.21.0` |
+| **npm** | `10+` | Windows PowerShell: use `npm.cmd` if `npm.ps1` is blocked |
+| **Git** | `2.40+` | Branch: `main` |
 
----
-
-## Brand Color Map
-
-| Color | Swatch | Hex | Used For |
-| --- | :---: | --- | --- |
-| **Electric Blue** | ![#4263FF](https://img.shields.io/badge/-%234263FF-4263FF?style=flat-square) | `#4263FF` | Primary accents, active pills, revenue chart |
-| **Vivid Purple** | ![#8B5CF6](https://img.shields.io/badge/-%238B5CF6-8B5CF6?style=flat-square) | `#8B5CF6` | Gradients, hover borders, collection chart |
-| **Hot Pink** | ![#FF4FA3](https://img.shields.io/badge/-%23FF4FA3-FF4FA3?style=flat-square) | `#FF4FA3` | Badges, wishlist hearts, hotspot rings |
-| **Neon Lime** | ![#C5F85C](https://img.shields.io/badge/-%23C5F85C-C5F85C?style=flat-square) | `#C5F85C` | Hero CTA, drag indicators, confirmation pills |
-| **Soft Lavender** | ![#E9E2FF](https://img.shields.io/badge/-%23E9E2FF-E9E2FF?style=flat-square) | `#E9E2FF` | Editorial cards, soft section dividers |
-| **Deep Midnight** | ![#171629](https://img.shields.io/badge/-%23171629-171629?style=flat-square) | `#171629` | 3D hero, playground arena, footer, admin sidebar |
-| **Pure White** | ![#FFFFFF](https://img.shields.io/badge/-%23FFFFFF-FFFFFF?style=flat-square&labelColor=171629) | `#FFFFFF` | Clean gallery canvas & crisp product framing |
-
-**Fonts:** `Space Grotesk` (bold display) · `Instrument Serif` (italic accent) · `Inter` (clean body & numbers)
-
----
-
-## Homepage Section Map (Top to Bottom)
-
-```text
-01. Gradient Announcement Bar       → Rotating store highlights
-02. Sticky Glass Navigation         → Logo · Shop Mega-Menu · Playground · Search · Wishlist · Bag · Admin
-03. 3D Interactive Hero             → Three.js WebGL sculpture + draggable floating products + marquee
-04. Floating Selections Zone        → Hold & drag 4 floating product cards inside bounded area
-05. Featured Collections Bento      → Asymmetrical liquid-reveal category gallery
-06. Drag the Playground Sandbox     → Interactive arena: drag · rotate · scale · scatter · presets
-07. Best-Selling Objects            → 4-column 3D tilt product grid
-08. Multi-View Product Showcase     → Drag-to-switch angles + zoom + material hotspots
-09. Scroll-Driven Craft Editorial   → Parallax workshop photo + mini 3D sculpture
-10. New Arrivals                    → Animated pill tabs + shimmer loading skeletons
-11. Dual Promo Banners              → Electric gradient (No Payment) + Neon Lime (Free Shipping)
-12. Brand Story Timeline            → 1994 · 2008 · 2026 milestones
-13. Community Testimonials          → Midnight & lavender review cards
-14. Newsletter & Animated Footer    → Drop alerts + oversized brand wordmark footer
-```
-
----
-
-## Quick Start
+### Clone & Run
 
 ```bash
 git clone https://github.com/Bothub-Harsh/E-commercial-website-.git
 cd E-commercial-website-
-npm install
+npm ci
 npm run dev
 ```
 
-Open:
-- **Storefront:** `http://localhost:5173/`
-- **Admin Dashboard:** `http://localhost:5173/admin`
+<details>
+<summary><strong>Windows PowerShell commands (if script execution policy blocks <code>npm.ps1</code>)</strong></summary>
 
-> **Windows PowerShell tip:** If `npm.ps1` is blocked by execution policy, use **`npm.cmd`**:
-> ```powershell
-> npm.cmd install
-> npm.cmd run dev
-> ```
+```powershell
+npm.cmd ci
+npm.cmd run dev
+```
 
-| Command | Action |
+Production build + local static preview:
+```powershell
+npm.cmd run build; npm.cmd run preview
+```
+
+</details>
+
+| Endpoint | URL |
 | --- | --- |
-| `npm run dev` | Start dev server with hot reload |
-| `npm run build` | Type-check (`tsc -b`) and build optimized `dist/` folder |
-| `npm run preview` | Preview the production `dist/` build locally |
-| `npm run lint` | Run Oxlint checks |
+| Storefront | `http://localhost:5173/` |
+| Admin Dashboard | `http://localhost:5173/admin` |
+| Production Preview (`npm run preview`) | `http://localhost:4173/` |
+
+### NPM Scripts
+
+| Script | Runs | Output / Purpose |
+| --- | --- | --- |
+| `npm run dev` | `vite` | Local HMR dev server |
+| `npm run build` | `tsc -b && vite build` | Strict TS project-ref check + minified `dist/` bundle |
+| `npm run preview` | `vite preview` | Serves `dist/` locally for pre-deploy sanity check |
+| `npm run lint` | `oxlint` | Fast static lint across `src/` |
 
 ---
 
-## AWS Deployment Map
+## 2. Architecture & Data Flow
 
-Because **VOLT & CORE** builds to a static `dist/` folder, **no backend server is required**. Choose either AWS path:
+### System Diagram
 
 ```mermaid
 flowchart LR
-    GH["GitHub Repo\nBothub-Harsh/E-commercial-website-"] --> A["Option 1: AWS Amplify\nAuto build on git push"]
-    Local["Local Build\nnpm run build -> dist/"] --> S3["Option 2: Amazon S3\nPrivate static bucket"]
-    S3 --> CF["CloudFront CDN\nHTTPS + SPA 403/404 -> /index.html"]
-    A --> Live["Live Website\n(/, /shop, /product/:slug, /admin)"]
-    CF --> Live
+    subgraph Build["Build Pipeline (Vite 8 + TS)"]
+        Src["src/ + public/images/electronics/"] --> TS["tsc -b"]
+        TS --> Bundle["dist/\nindex · motion · three (lazy) · charts (lazy)"]
+    end
+
+    subgraph Runtime["Browser Runtime"]
+        Router["React Router v7\n10 Client Routes"]
+        UI["Pages & Playground Suite\nThree.js · Framer Motion · Recharts"]
+        Ctx["StoreContext.tsx\nCart · Wishlist · Orders · CRUD · Reviews"]
+        LS[("localStorage\nvolt_core_electronics_v1")]
+    end
+
+    Bundle --> Router
+    Router --> UI
+    UI <--> Ctx
+    Ctx <--> LS
+```
+
+### Order Lifecycle Sequence (Payment-Free Reservation)
+
+```mermaid
+sequenceDiagram
+    actor Buyer
+    participant UI as Storefront (/product, /cart, /checkout)
+    participant Ctx as StoreContext
+    participant LS as localStorage
+    participant Admin as /admin (Lazy Chunk)
+
+    Buyer->>UI: Add gadget + optional WELCOME10 coupon
+    UI->>Ctx: addToCart(productId, qty, finish)
+    Ctx->>LS: Persist cart
+    Buyer->>UI: Submit contact & India delivery address
+    Note over Buyer,UI: No payment gateway / card fields
+    UI->>Ctx: placeOrder(address)
+    Ctx->>Ctx: Generate VC-2026-XXXX · decrement stock
+    Ctx->>LS: Persist order + updated stock + empty cart
+    Ctx-->>UI: Navigate /order-confirmation/:orderNumber
+    Ctx-->>Admin: Live order row, KPI & chart update
+```
+
+### Directory Map
+
+```text
+.
+├── public/
+│   ├── favicon.svg                 # Brand icon (V)
+│   └── images/electronics/         # 18 local JPG product & editorial assets (zero hotlinks)
+├── src/
+│   ├── components/
+│   │   ├── playground/             # Reusable interactive & 3D component suite
+│   │   │   ├── AnimatedBackground.tsx
+│   │   │   ├── DraggablePlayground.tsx
+│   │   │   ├── FloatingProduct.tsx
+│   │   │   ├── InteractiveHero.tsx
+│   │   │   ├── InteractiveProductGallery.tsx
+│   │   │   ├── MagneticButton.tsx
+│   │   │   ├── ProductShowcase.tsx
+│   │   │   ├── ProductTiltCard.tsx
+│   │   │   ├── ScrollProgressRail.tsx
+│   │   │   ├── ScrollReveal.tsx
+│   │   │   └── Sculpture3DCanvas.tsx  # Pure Three.js (lazy-loaded + full dispose)
+│   │   ├── AnnouncementBar.tsx
+│   │   ├── CartDrawer.tsx
+│   │   ├── Footer.tsx
+│   │   ├── Header.tsx
+│   │   ├── NewsletterSection.tsx
+│   │   ├── ProductCard.tsx         # Re-exports ProductTiltCard
+│   │   ├── QuickViewModal.tsx
+│   │   ├── SearchOverlay.tsx
+│   │   ├── SkeletonCard.tsx
+│   │   ├── StoreLayout.tsx
+│   │   └── ToastContainer.tsx
+│   ├── context/
+│   │   └── StoreContext.tsx        # Single source of truth + localStorage sync
+│   ├── data/
+│   │   ├── collections.ts          # 12 electronics categories, testimonials, timeline
+│   │   ├── orders.ts               # 5 seeded INR orders + 6-month revenue history
+│   │   └── products.ts             # 14 electronics products w/ specs & warranties
+│   ├── pages/
+│   │   ├── AdminDashboard.tsx      # Lazy-loaded admin suite
+│   │   ├── CartPage.tsx
+│   │   ├── CheckoutPage.tsx        # Payment-free reservation form
+│   │   ├── CollectionPage.tsx
+│   │   ├── HomePage.tsx
+│   │   ├── OrderConfirmationPage.tsx
+│   │   ├── ProductDetailPage.tsx
+│   │   ├── ShopPage.tsx            # Multi-facet filter (category/brand/price/rating/stock)
+│   │   ├── StoryPage.tsx
+│   │   └── WishlistPage.tsx
+│   ├── types/index.ts              # All TypeScript domain contracts
+│   ├── utils/format.ts             # en-IN INR formatter, discount %, CSV export, slugs
+│   ├── App.tsx                     # Routes & React.lazy boundaries
+│   ├── index.css                   # Tailwind v4 @theme tokens & keyframes
+│   └── main.tsx
+├── index.html                      # Google Fonts (Space Grotesk, Instrument Serif, Inter)
+├── vite.config.ts                  # Tailwind plugin, manualChunks, chunkSizeWarningLimit
+├── tsconfig.json / tsconfig.app.json
+└── .oxlintrc.json
+```
+
+---
+
+## 3. Routes, State & Data Contracts
+
+### Client Routes (`src/App.tsx`)
+
+| Route | Component | Loading | Notes |
+| --- | --- | --- | --- |
+| `/` | `HomePage` | Eager | Hero 3D sculpture loads lazily via `Suspense` |
+| `/shop` | `ShopPage` | Eager | Supports `?category=`, `?filter=deals\|new\|bestsellers\|trending`, `?q=`, `?sort=` |
+| `/collections/:slug` | `CollectionPage` | Eager | Matches all 12 `CollectionSlug` values |
+| `/product/:slug` | `ProductDetailPage` | Eager | Zoom/pan gallery, specs grid, variant selector, reviews |
+| `/cart` | `CartPage` | Eager | Quantity steppers, `WELCOME10`, shipping bar |
+| `/checkout` | `CheckoutPage` | Eager | Validated address form — **no payment fields** |
+| `/order-confirmation/:orderId` | `OrderConfirmationPage` | Eager | Looks up by `id` or `orderNumber` (`VC-2026-XXXX`); printable |
+| `/wishlist` | `WishlistPage` | Eager | Saved IDs from `StoreContext.wishlist` |
+| `/story` | `StoryPage` | Eager | Lab overview, warranty pillars, Bengaluru/Mumbai/Delhi hubs |
+| `/admin` | `AdminDashboard` | **Lazy** | Loads `recharts` chunk on demand |
+
+### `CollectionSlug` Values (12 Categories)
+
+```ts
+'smartphones' | 'laptops' | 'tablets' | 'headphones-earbuds' |
+'smartwatches' | 'cameras' | 'gaming-accessories' | 'computer-accessories' |
+'speakers' | 'smart-home' | 'monitors' | 'keyboards-mice'
+```
+
+### Core `Product` Schema (`src/types/index.ts`)
+
+```ts
+interface Product {
+  id: string;
+  sku: string;
+  slug: string;
+  brand: string;
+  model: string;
+  name: string;
+  subtitle: string;
+  collection: CollectionSlug;
+  collectionLabel: string;
+  price: number;                 // Sale price in INR (₹)
+  compareAtPrice?: number;       // MRP in INR (auto-computes % OFF)
+  rating: number;
+  reviewCount: number;
+  highlights: string[];
+  warranty: string;
+  images: string[];              // Local paths under /images/electronics/
+  badge?: 'Best Seller' | 'New Launch' | 'Top Deal' | 'Trending' | 'Pro Pick';
+  stock: number;
+  availability: 'in_stock' | 'low_stock' | 'made_to_order' | 'out_of_stock';
+  finishes: string[];
+  selectedDefaultFinish: string;
+  specs: { label: string; value: string }[];
+  reviews: ProductReview[];
+  createdAt: string;
+}
+```
+
+### Code-Splitting & Build Output (`vite.config.ts`)
+
+```ts
+manualChunks(id) {
+  if (id.includes('node_modules/three')) return 'three';
+  if (id.includes('node_modules/recharts')) return 'charts';
+  if (id.includes('node_modules/framer-motion')) return 'motion';
+  if (id.includes('node_modules/react-router-dom')) return 'router';
+}
+```
+
+- `chunkSizeWarningLimit: 600` (accommodates the isolated lazy-loaded `three` WebGL chunk at ~549 kB raw / ~136 kB gzip).
+- **Important:** `Sculpture3DCanvas.tsx` uses vanilla `three` directly (not `@react-three/fiber`) to stay 100% compatible with React 19 and dispose all geometries, materials, `ResizeObserver`, and renderer resources cleanly on unmount.
+
+---
+
+## 4. Developer Recipes
+
+### Add a New Electronics Product (Code)
+1. Place product image(s) inside `public/images/electronics/`.
+2. Append an object matching `Product` to `INITIAL_PRODUCTS` in `src/data/products.ts`.
+3. Clear browser storage (or click **Admin → Store Settings → Reset Demo Data**) so `localStorage` reloads seed data.
+*(Alternatively, add products at runtime from **`/admin` → Add Object** using the dynamic Specs editor & multi-image picker.)*
+
+### Add a New Category
+1. Add the slug to `CollectionSlug` in `src/types/index.ts`.
+2. Add metadata to `COLLECTIONS` in `src/data/collections.ts`.
+3. It automatically appears in the Header mega-menu, Footer, `/shop` filters, Home 12-category grid, and `/admin` category dropdown.
+
+### Connect a Real Backend / PostgreSQL / S3 Later
+This repository is currently **frontend-only**. To integrate a backend without rewriting UI components:
+1. Keep the `useStore()` hook contract in `src/context/StoreContext.tsx` unchanged.
+2. Add `VITE_API_URL=https://api.yourdomain.com` to `.env.local` (never commit secrets — only public URLs belong in `VITE_*` variables).
+3. Replace seed reads and `setState` mutations inside `StoreContext.tsx` with `fetch(`${import.meta.env.VITE_API_URL}/...`)` calls.
+4. For AWS S3 product image uploads, have the backend return pre-signed PUT URLs and store the resulting CloudFront/S3 HTTPS URLs in `product.images[]`.
+
+### Environment Variables
+
+No `.env` file is required today. When extending:
+
+```env
+# Optional — future backend integration only
+VITE_API_URL=https://api.example.com
+```
+
+---
+
+## 5. Deployment Playbook (AWS & Static Hosts)
+
+> **Critical SPA Rule:** Because this app uses `BrowserRouter` (client-side routes like `/shop`, `/product/:slug`, `/admin`), **every hosting target MUST rewrite unknown non-file paths to `/index.html` with HTTP `200`**, otherwise refreshing nested URLs returns `404`.
+
+### Deployment Architecture
+
+```mermaid
+flowchart LR
+    Git["GitHub\nBothub-Harsh/E-commercial-website-"] --> Amp["AWS Amplify\nCI/CD Auto-Deploy"]
+    Git --> GHA["GitHub Actions\nnpm ci && npm run build"]
+    GHA --> S3["Amazon S3\nPrivate Bucket"]
+    S3 --> CF["CloudFront CDN\nOAC + HTTPS + 403/404->index.html"]
+    Amp --> Users["End Users\n/, /shop, /product/:slug, /admin"]
+    CF --> Users
 ```
 
 <details>
-<summary><strong>Option 1: AWS Amplify Hosting (Fastest — Auto-Deploy from GitHub)</strong></summary>
+<summary><strong>Option A — AWS Amplify Hosting (Recommended, zero-ops CI/CD)</strong></summary>
 
-1. Open **AWS Amplify Console** → **Create new app** → **Host web app**.
-2. Connect **GitHub** and select **`Bothub-Harsh/E-commercial-website-`**.
-3. Pick branch (`main`).
-4. Use build spec:
+1. AWS Console → **Amplify** → **Create new app** → **Host web app** → **GitHub**.
+2. Select repository **`Bothub-Harsh/E-commercial-website-`**, branch **`main`**.
+3. Use build specification (`amplify.yml` or console editor):
    ```yaml
    version: 1
    frontend:
@@ -237,128 +336,165 @@ flowchart LR
        paths:
          - node_modules/**/*
    ```
-5. Click **Save and deploy**.
-6. Under **Hosting → Rewrites and redirects**, add this rule so refreshes on `/shop`, `/product/...`, and `/admin` never 404:
-   - **Source:** `</^[^.]+$|\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|woff2|ttf|map|json|webp)$)([^.]+$)/>`
+4. Deploy.
+5. **Hosting → Rewrites and redirects** → add SPA rule:
+   - **Source:** `</^[^.]+$|\.(?!(css|gif|ico|jpg|jpeg|js|mjs|png|txt|svg|woff|woff2|ttf|map|json|webp)$)([^.]+$)/>`
    - **Target:** `/index.html`
    - **Type:** `200 (Rewrite)`
 
 </details>
 
 <details>
-<summary><strong>Option 2: Amazon S3 + CloudFront (Production CDN & Custom Domain)</strong></summary>
+<summary><strong>Option B — Amazon S3 + CloudFront (Production CDN & Cache Control)</strong></summary>
 
-1. Build locally:
-   ```bash
-   npm ci
-   npm run build
-   ```
-2. Create an S3 bucket (keep **Block all public access** ON when using CloudFront).
-3. Upload `dist/`:
-   ```bash
-   aws s3 sync dist/ s3://YOUR-BUCKET-NAME --delete
-   ```
-4. Create a **CloudFront** distribution pointing to S3 with **Origin Access Control (OAC)**, **Default root object:** `index.html`, and **Redirect HTTP to HTTPS**.
-5. Under **Error pages**, map both **`403`** and **`404`** → `/index.html` with HTTP status **`200`**.
-6. On future updates:
-   ```bash
-   npm run build
-   aws s3 sync dist/ s3://YOUR-BUCKET-NAME --delete
-   aws cloudfront create-invalidation --distribution-id YOUR-DIST-ID --paths "/*"
-   ```
-7. *(Optional)* Attach a custom domain using **ACM** (SSL) + **Route 53**.
+**1. Build & upload with optimal cache headers:**
+```bash
+npm ci
+npm run build
+
+# Long-cache hashed assets (1 year, immutable)
+aws s3 sync dist/assets/ s3://YOUR-BUCKET/assets/ --delete \
+  --cache-control "public,max-age=31536000,immutable"
+
+# Upload images (30-day cache)
+aws s3 sync dist/images/ s3://YOUR-BUCKET/images/ --delete \
+  --cache-control "public,max-age=2592000"
+
+# Upload HTML & root files (never stale-cache index.html)
+aws s3 sync dist/ s3://YOUR-BUCKET/ --exclude "assets/*" --exclude "images/*" \
+  --cache-control "no-cache,no-store,must-revalidate"
+```
+
+**2. CloudFront setup:**
+- Origin: S3 bucket with **Origin Access Control (OAC)** (keep S3 **Block all public access** ON).
+- Default root object: `index.html`.
+- Viewer protocol policy: **Redirect HTTP to HTTPS**.
+- Compression: **Gzip + Brotli** enabled.
+- **Error pages** → add custom error responses for BOTH **`403`** and **`404`**:
+  - Response page path: `/index.html`
+  - HTTP response code: **`200`**
+  - Error caching minimum TTL: `0`
+
+**3. Invalidate after deploy:**
+```bash
+aws cloudfront create-invalidation --distribution-id YOUR-DIST-ID --paths "/index.html" "/"
+```
+
+**4. Custom domain & SSL:** Request cert in **ACM (`us-east-1` for CloudFront)** → attach CNAME/Alias in **Route 53**.
 
 </details>
 
 <details>
-<summary><strong>Adding a Backend Later on AWS</strong></summary>
+<summary><strong>Option C — Docker + Nginx (Self-Hosted / ECS / EC2)</strong></summary>
 
-Right now all state is stored in `localStorage`. When you add a backend (e.g., Node.js/Express + database), host it on **AWS App Runner**, **Elastic Beanstalk**, or **EC2**, store uploaded product images in **S3**, and pass the backend URL via `VITE_API_URL` during build.
+```dockerfile
+# Stage 1: Build
+FROM node:22-alpine AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+# Stage 2: Serve static SPA
+FROM nginx:1.27-alpine
+COPY --from=builder /app/dist /usr/share/nginx/html
+RUN printf 'server {\n  listen 80;\n  root /usr/share/nginx/html;\n  index index.html;\n  location /assets/ { expires 1y; add_header Cache-Control "public, immutable"; }\n  location / { try_files $uri $uri/ /index.html; }\n}\n' > /etc/nginx/conf.d/default.conf
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
+```
+
+```bash
+docker build -t volt-core-store .
+docker run -p 8080:80 volt-core-store
+```
+
+</details>
+
+<details>
+<summary><strong>Option D — Vercel / Netlify (One-Line SPA Rewrite)</strong></summary>
+
+- **Build command:** `npm run build` · **Output directory:** `dist`
+- **Netlify** (`public/_redirects`): `/*    /index.html   200`
+- **Vercel** (`vercel.json`):
+  ```json
+  { "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }
+  ```
+
+</details>
+
+<details>
+<summary><strong>GitHub Actions CI/CD Snippet (S3 + CloudFront Auto-Deploy)</strong></summary>
+
+```yaml
+name: Deploy to AWS S3 & CloudFront
+on:
+  push:
+    branches: [main]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci && npm run build
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ap-south-1
+      - run: |
+          aws s3 sync dist/ s3://${{ secrets.S3_BUCKET }} --delete
+          aws cloudfront create-invalidation --distribution-id ${{ secrets.CF_DIST_ID }} --paths "/index.html" "/"
+```
 
 </details>
 
 ---
 
-## Pages & Features Map
+## 6. Pre-Deploy Verification Checklist
 
-| Route | Page | Key Capability |
+- [ ] `npm run build` exits `0` with zero TypeScript or Vite errors
+- [ ] `npm run lint` reports `0` errors *(1 expected fast-refresh warning on `useStore` in `StoreContext.tsx`)*
+- [ ] Direct navigation & browser refresh work on `/shop`, `/product/apple-iphone-16-pro-max-256gb`, `/cart`, `/checkout`, and `/admin`
+- [ ] All 18 images under `/images/electronics/` return HTTP `200`
+- [ ] Checkout flow contains **zero payment gateway inputs** and creates orders visible under `/admin`
+- [ ] Mobile viewport (`390px`) has no horizontal overflow and draggable cards do not block scroll
+
+---
+
+## 7. Troubleshooting
+
+| Symptom | Cause | Fix |
 | --- | --- | --- |
-| `/` | Homepage | 14-section 3D playground, drag zones, showcases & storytelling |
-| `/shop` | Full Catalog | Search, category pills, stock filter & sorting |
-| `/collections/:slug` | Collection Page | Curated category hero & filtered products |
-| `/product/:slug` | Product Details | Zoom/pan gallery, finish selector, specs, reviews & related items |
-| `/cart` | Shopping Bag | Quantity controls, free-shipping bar & `WELCOME10` code |
-| `/checkout` | Checkout | Validated delivery address only (no payment gateway) |
-| `/order-confirmation/:orderId` | Confirmation | Printable receipt folio with order reference |
-| `/wishlist` | Wishlist | Saved items + one-click Add All to Bag |
-| `/story` | Brand Story | Craft materials, 1994–2026 timeline & showrooms |
-| `/admin` | Admin Studio | KPIs, Recharts graphs, product CRUD, orders, CSV export & settings |
+| `npm.ps1 cannot be loaded` (Windows) | PowerShell execution policy | Use `npm.cmd` (e.g., `npm.cmd run dev`) |
+| `>>` command not recognized | Pasted PowerShell continuation prompt | Run just `npm.cmd run preview` without `>>` |
+| `404` when refreshing `/shop` or `/admin` | Missing SPA rewrite rule | Add `403`/`404` → `/index.html` (`200`) in Amplify / CloudFront / Nginx |
+| Old products still appear in browser | Cached `localStorage` from prior build | Clear key `volt_core_electronics_v1` or click **Admin → Settings → Reset Demo Data** |
+| 3D sculpture blank on old GPU / VM | WebGL disabled or unsupported | Component falls back automatically to an animated CSS gradient orb |
+| Stale UI after new deploy | Cached `index.html` | Serve `index.html` with `no-cache` and invalidate CloudFront |
 
 ---
 
-## Project Folder Map
-
-```text
-public/
-  favicon.svg
-  images/                    # 18 local electronics JPG assets (public/images/electronics/)
-src/
-  components/
-    playground/              # 3D & interactive motion components
-      AnimatedBackground.tsx # Morphing blobs & pointer glow
-      DraggablePlayground.tsx# Drag/rotate/scale/scatter arena
-      FloatingProduct.tsx    # Hold-and-drag floating product cards
-      InteractiveHero.tsx    # Hero with 3D sculpture & parallax
-      InteractiveProductGallery.tsx # Zoom + drag-to-pan PDP gallery
-      MagneticButton.tsx     # Pointer-attracted button wrapper
-      ProductShowcase.tsx    # Multi-view drag rotator + hotspots
-      ProductTiltCard.tsx    # 3D tilt product card + hover swap
-      ScrollProgressRail.tsx # Gradient top scroll progress bar
-      ScrollReveal.tsx       # Up / scale / liquid clip-path reveals
-      Sculpture3DCanvas.tsx  # Real-time Three.js WebGL sculpture
-    Header.tsx               # Pill nav, mega-menu & mobile drawer
-    CartDrawer.tsx           # Slide-over shopping bag
-    QuickViewModal.tsx       # Quick preview dialog
-    SearchOverlay.tsx        # Instant catalog search
-    NewsletterSection.tsx    # Drop alerts signup
-    Footer.tsx               # Animated midnight footer
-  context/
-    StoreContext.tsx         # Global state + localStorage persistence
-  data/                      # Seeded products, collections & orders
-  pages/                     # All storefront & admin route pages
-  App.tsx                    # Router + lazy loading (three & admin)
-  index.css                  # Design tokens, gradients & animations
-```
-
----
-
-## Performance & Bundle Breakdown
-
-Lazy-loading splits heavy libraries out of the initial page load:
-
-| Chunk | Size (Gzipped) | When It Loads |
-| --- | --- | --- |
-| `index` (main app) | `~128 kB` | Immediately |
-| `motion` (Framer Motion) | `~57 kB` | Immediately |
-| `three` (WebGL 3D) | `~136 kB` | Lazy (`Suspense` inside Hero & Craft section) |
-| `AdminDashboard` + `charts` | `~135 kB` | Lazy (only when visiting `/admin`) |
-
-*(All builds pass `tsc -b && vite build` with 0 errors and 0 warnings; `oxlint` reports 0 errors.)*
-
----
-
-## Git Branches
+## Git Branches & Palette Reference
 
 | Branch | Status | Purpose |
 | --- | --- | --- |
-| `main` | `origin/main` | Latest live version (digital playground + docs) |
-| `feat/digital-playground` | `origin/feat/digital-playground` | Playground redesign feature branch |
-| `backup/luxury-showroom` | Local only | Preserved classic luxury editorial showroom iteration |
+| `main` | `origin/main` | Active **VOLT & CORE** electronics store & docs |
+| `feat/digital-playground` | `origin/feat/digital-playground` | Prior playground design snapshot |
+| `backup/luxury-showroom` | Local only | Preserved luxury editorial showroom snapshot |
+
+| Electric Blue | Vivid Purple | Hot Pink | Neon Lime | Soft Lavender | Deep Midnight | Pure White |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `#4263FF` | `#8B5CF6` | `#FF4FA3` | `#C5F85C` | `#E9E2FF` | `#171629` | `#FFFFFF` |
 
 ---
 
 <div align="center">
 
-Built by **Harsh** · [github.com/Bothub-Harsh/E-commercial-website-](https://github.com/Bothub-Harsh/E-commercial-website-)
+Repository: **[github.com/Bothub-Harsh/E-commercial-website-](https://github.com/Bothub-Harsh/E-commercial-website-)** · Maintained by **Harsh**
 
 </div>
