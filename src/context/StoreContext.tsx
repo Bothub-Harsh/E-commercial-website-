@@ -13,7 +13,7 @@ import { INITIAL_PRODUCTS } from '../data/products';
 import { INITIAL_ORDERS } from '../data/orders';
 import { deriveAvailability, generateOrderNumber } from '../utils/format';
 
-const STORAGE_KEY = 'harrow_vale_store_v1';
+const STORAGE_KEY = 'volt_core_electronics_v1';
 
 interface PersistedState {
   products: Product[];
@@ -25,13 +25,13 @@ interface PersistedState {
 }
 
 const DEFAULT_SETTINGS: StoreSettings = {
-  brandName: 'HARROW & VALE',
-  complimentaryShippingThreshold: 350,
-  standardShippingFee: 25,
+  brandName: 'VOLT & CORE',
+  complimentaryShippingThreshold: 999,
+  standardShippingFee: 149,
   announcementMessages: [
-    'Complimentary white-glove shipping on orders over $350',
-    'Winter Edition 2026 — Small-batch ceramics & Scottish merino now available',
-    'No online payment required during checkout — Reserve & confirm directly with our studio',
+    'Free Insured Express Shipping on orders above ₹999 across India',
+    'New Drop: iPhone 16 Pro Max, Galaxy S25 Ultra & MacBook Air M4 now live',
+    'No payment gateway required — reserve online and confirm directly with our desk',
   ],
 };
 
@@ -56,7 +56,7 @@ function loadInitialState(): PersistedState {
     products: INITIAL_PRODUCTS,
     orders: INITIAL_ORDERS,
     cart: [],
-    wishlist: ['p-alder-vase', 'p-mercer-lamp'],
+    wishlist: ['e-iphone-16-pro', 'e-sony-xm5'],
     newsletterSubscribers: [],
     settings: DEFAULT_SETTINGS,
   };
@@ -299,6 +299,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           return {
             productId: p.id,
             sku: p.sku,
+            brand: p.brand,
             name: p.name,
             collectionLabel: p.collectionLabel,
             image: p.images[0],
@@ -429,9 +430,18 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       };
       setState((prev) => ({
         ...prev,
-        products: prev.products.map((p) =>
-          p.id === productId ? { ...p, reviews: [newReview, ...p.reviews] } : p,
-        ),
+        products: prev.products.map((p) => {
+          if (p.id !== productId) return p;
+          const nextReviews = [newReview, ...p.reviews];
+          const avg =
+            nextReviews.reduce((acc, r) => acc + r.rating, 0) / nextReviews.length;
+          return {
+            ...p,
+            reviews: nextReviews,
+            rating: Math.round(avg * 10) / 10,
+            reviewCount: p.reviewCount + 1,
+          };
+        }),
       }));
       showToast('Review Published', 'Thank you for sharing your impression.', 'success');
     },
@@ -470,7 +480,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       products: INITIAL_PRODUCTS,
       orders: INITIAL_ORDERS,
       cart: [],
-      wishlist: ['p-alder-vase', 'p-mercer-lamp'],
+      wishlist: ['e-iphone-16-pro', 'e-sony-xm5'],
       newsletterSubscribers: [],
       settings: DEFAULT_SETTINGS,
     });

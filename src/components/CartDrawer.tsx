@@ -108,7 +108,7 @@ export const CartDrawer: React.FC = () => {
                   </div>
                   <p className="font-serif text-[26px] text-[#252522]">Your bag is empty</p>
                   <p className="text-[13px] text-[#656058] mt-2 max-w-[260px] font-light leading-relaxed">
-                    Discover our small-batch stoneware, burnished brass lighting, and woven linens.
+                    Explore flagship smartphones, creator laptops, lossless audio, gaming gear, and smart home electronics.
                   </p>
                   <Link
                     to="/shop"

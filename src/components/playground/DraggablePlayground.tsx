@@ -26,25 +26,25 @@ interface ArenaSlot {
 
 const PRESETS: Record<'orbit' | 'cluster' | 'showcase', ArenaSlot[]> = {
   orbit: [
-    { productId: 'p-alder-vase', x: 6, y: 14, rotate: -7, accent: '#4263FF' },
-    { productId: 'p-mercer-lamp', x: 26, y: 7, rotate: 4, accent: '#8B5CF6' },
-    { productId: 'p-whitmore-weekender', x: 47, y: 19, rotate: -3, accent: '#FF4FA3' },
-    { productId: 'p-kanso-tea', x: 68, y: 9, rotate: 6, accent: '#C5F85C' },
-    { productId: 'p-sutton-blanket', x: 78, y: 46, rotate: -5, accent: '#4263FF' },
+    { productId: 'e-iphone-16-pro', x: 6, y: 14, rotate: -7, accent: '#4263FF' },
+    { productId: 'e-macbook-m4', x: 26, y: 7, rotate: 4, accent: '#8B5CF6' },
+    { productId: 'e-sony-xm5', x: 47, y: 19, rotate: -3, accent: '#FF4FA3' },
+    { productId: 'e-watch-ultra', x: 68, y: 9, rotate: 6, accent: '#C5F85C' },
+    { productId: 'e-gaming-ctrl', x: 78, y: 46, rotate: -5, accent: '#4263FF' },
   ],
   cluster: [
-    { productId: 'p-alder-vase', x: 20, y: 20, rotate: -10, accent: '#4263FF' },
-    { productId: 'p-mercer-lamp', x: 34, y: 12, rotate: -3, accent: '#8B5CF6' },
-    { productId: 'p-whitmore-weekender', x: 47, y: 24, rotate: 4, accent: '#FF4FA3' },
-    { productId: 'p-kanso-tea', x: 59, y: 14, rotate: 10, accent: '#C5F85C' },
-    { productId: 'p-sutton-blanket', x: 38, y: 44, rotate: -2, accent: '#4263FF' },
+    { productId: 'e-iphone-16-pro', x: 20, y: 20, rotate: -10, accent: '#4263FF' },
+    { productId: 'e-macbook-m4', x: 34, y: 12, rotate: -3, accent: '#8B5CF6' },
+    { productId: 'e-sony-xm5', x: 47, y: 24, rotate: 4, accent: '#FF4FA3' },
+    { productId: 'e-watch-ultra', x: 59, y: 14, rotate: 10, accent: '#C5F85C' },
+    { productId: 'e-gaming-ctrl', x: 38, y: 44, rotate: -2, accent: '#4263FF' },
   ],
   showcase: [
-    { productId: 'p-alder-vase', x: 4, y: 20, rotate: 0, accent: '#4263FF' },
-    { productId: 'p-mercer-lamp', x: 23, y: 20, rotate: 0, accent: '#8B5CF6' },
-    { productId: 'p-whitmore-weekender', x: 42, y: 20, rotate: 0, accent: '#FF4FA3' },
-    { productId: 'p-kanso-tea', x: 61, y: 20, rotate: 0, accent: '#C5F85C' },
-    { productId: 'p-sutton-blanket', x: 80, y: 20, rotate: 0, accent: '#4263FF' },
+    { productId: 'e-iphone-16-pro', x: 4, y: 20, rotate: 0, accent: '#4263FF' },
+    { productId: 'e-macbook-m4', x: 23, y: 20, rotate: 0, accent: '#8B5CF6' },
+    { productId: 'e-sony-xm5', x: 42, y: 20, rotate: 0, accent: '#FF4FA3' },
+    { productId: 'e-watch-ultra', x: 61, y: 20, rotate: 0, accent: '#C5F85C' },
+    { productId: 'e-gaming-ctrl', x: 80, y: 20, rotate: 0, accent: '#4263FF' },
   ],
 };
 
@@ -55,7 +55,7 @@ export const DraggablePlayground: React.FC = () => {
   const [preset, setPreset] = useState<'orbit' | 'cluster' | 'showcase' | 'chaos'>('orbit');
   const [slots, setSlots] = useState<ArenaSlot[]>(PRESETS.orbit);
   const [epoch, setEpoch] = useState(0);
-  const [selectedId, setSelectedId] = useState('p-mercer-lamp');
+  const [selectedId, setSelectedId] = useState('e-macbook-m4');
   const [scales, setScales] = useState<Record<string, number>>({});
   const [zOrders, setZOrders] = useState<Record<string, number>>({});
   const [addedFlash, setAddedFlash] = useState<string | null>(null);
@@ -134,7 +134,7 @@ export const DraggablePlayground: React.FC = () => {
               Drag the <span className="text-lime-gradient">Playground</span>
             </h2>
             <p className="text-[14px] md:text-[15px] text-[#E9E2FF]/75 mt-3 max-w-xl font-light leading-relaxed">
-              Grab any studio object or floating sticker below, toss it with spring physics, rotate &amp; resize your composition, or hit Scatter for happy accidents.
+              Grab any flagship gadget below, toss it with spring physics, rotate &amp; scale your desk setup, or hit Scatter to remix the tech lab.
             </p>
           </div>
 

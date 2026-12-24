@@ -49,7 +49,7 @@ export const CartPage: React.FC = () => {
             Your bag is currently empty
           </h1>
           <p className="text-[14px] text-[#656058] mt-3 font-light leading-relaxed">
-            Explore our collection of wheel-thrown ceramics, burnished brass lighting, and woven linens.
+            Explore smartphones, creator laptops, audio gear, gaming rigs, and smart home tech in INR.
           </p>
           <Link
             to="/shop"
@@ -268,7 +268,7 @@ export const CartPage: React.FC = () => {
             </div>
 
             <p className="text-[11px] text-[#656058] font-light leading-relaxed">
-              No payment methods or card details are collected on this storefront. Orders are submitted directly to our Bloomsbury dispatch desk.
+              No payment methods or card details are collected on this storefront. Orders are submitted directly to our Bengaluru dispatch desk.
             </p>
 
             <MagneticButton className="w-full">

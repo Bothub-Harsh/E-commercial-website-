@@ -9,5 +9,5 @@
   <rect width="64" height="64" rx="16" fill="#171629"/>
   <rect x="4" y="4" width="56" height="56" rx="13" stroke="url(#hvGrad)" stroke-width="2.5"/>
   <circle cx="48" cy="16" r="4" fill="#C5F85C"/>
-  <text x="30" y="41" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-weight="700" font-size="25">H</text>
+  <text x="30" y="41" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-weight="700" font-size="25">V</text>
 </svg>

@@ -30,28 +30,28 @@ interface ShowcaseConfig {
 
 const SHOWCASE_CONFIGS: ShowcaseConfig[] = [
   {
-    productId: 'p-mercer-lamp',
-    tag: 'Signature Lighting',
+    productId: 'e-iphone-16-pro',
+    tag: 'Flagship Smartphone',
     hotspots: [
-      { id: 's1', x: 50, y: 28, title: 'Pleated Belgian Linen', detail: 'Hand-pleated drum shade casting diffused 2700K glow.' },
-      { id: 's2', x: 50, y: 60, title: 'Turned Solid Brass', detail: 'Unlacquered metal engineered to age into a rich lustre.' },
-      { id: 's3', x: 50, y: 78, title: 'Weighted Foot Pad', detail: 'Wool-felt lined base protects fine timber and stone.' },
+      { id: 's1', x: 44, y: 30, title: '6.9" Super Retina XDR', detail: '120Hz ProMotion OLED with thinner borders and Ceramic Shield.' },
+      { id: 's2', x: 52, y: 58, title: 'A18 Pro 3nm Chip', detail: 'Console-class ray tracing and dedicated Neural Engine compute.' },
+      { id: 's3', x: 35, y: 72, title: 'Grade 5 Titanium Frame', detail: 'Aerospace brushed edge paired with Camera Control capture button.' },
     ],
   },
   {
-    productId: 'p-alder-vase',
-    tag: 'Sculptural Vessel',
+    productId: 'e-macbook-m4',
+    tag: 'Creator Ultrabook',
     hotspots: [
-      { id: 'v1', x: 50, y: 31, title: 'Tapered Neck', detail: 'Balanced aperture for architectural branches or stems.' },
-      { id: 'v2', x: 50, y: 55, title: 'Hand-Carved Fluting', detail: 'Carved while leather-hard to capture directional shadow.' },
+      { id: 'v1', x: 50, y: 35, title: 'Liquid Retina P3 Display', detail: '500 nits brightness with factory color accuracy for photo & code.' },
+      { id: 'v2', x: 50, y: 65, title: 'Apple M4 Silicon', detail: 'Fanless silent 10-core CPU with 16GB unified memory & 18-hr battery.' },
     ],
   },
   {
-    productId: 'p-whitmore-weekender',
-    tag: 'Tuscan Travel Icon',
+    productId: 'e-sony-xm5',
+    tag: 'Studio ANC Audio',
     hotspots: [
-      { id: 'w1', x: 50, y: 36, title: 'Rolled Saddle Handles', detail: 'Waxed linen thread stitching built for lifelong travel.' },
-      { id: 'w2', x: 24, y: 56, title: 'Sand-Cast Brass Hardware', detail: 'Solid unplated clasps and smooth-glide zip fittings.' },
+      { id: 'w1', x: 50, y: 24, title: 'Soft-Fit Headband', detail: 'Lightweight synthetic leather engineered for all-day flight comfort.' },
+      { id: 'w2', x: 36, y: 64, title: 'Dual-Processor 8-Mic ANC', detail: 'Adaptive noise cancellation with 30-hr battery & LDAC lossless audio.' },
     ],
   },
 ];

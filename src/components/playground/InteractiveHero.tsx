@@ -20,9 +20,9 @@ export const InteractiveHero: React.FC = () => {
   const [hasDraggedCard, setHasDraggedCard] = useState(false);
   const [resetSignal, setResetSignal] = useState(0);
 
-  const vase = products[0];
-  const lamp = products[1];
-  const candle = products[4] ?? products[2];
+  const phone = products.find((p) => p.id === 'e-iphone-16-pro') ?? products[0];
+  const laptop = products.find((p) => p.id === 'e-macbook-m4') ?? products[1];
+  const audio = products.find((p) => p.id === 'e-sony-xm5') ?? products[2];
 
   const px = useMotionValue(0);
   const py = useMotionValue(0);
@@ -77,7 +77,7 @@ export const InteractiveHero: React.FC = () => {
             className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-dark text-[11px] font-medium tracking-[0.16em] uppercase"
           >
             <span className="w-2 h-2 rounded-full bg-[#C5F85C] animate-pulse" />
-            <span className="text-[#E9E2FF]">Drop 32 · Interactive 3D Playground</span>
+            <span className="text-[#E9E2FF]">Next-Gen Tech · Interactive 3D Store</span>
           </motion.div>
 
           <h1 className="font-display font-bold text-[52px] sm:text-[68px] xl:text-[84px] leading-[0.94] tracking-[-0.04em]">
@@ -88,7 +88,7 @@ export const InteractiveHero: React.FC = () => {
                 transition={{ duration: 0.85, delay: 0.05, ease: EASE }}
                 className="block"
               >
-                Objects That
+                Future Tech
               </motion.span>
             </span>
             <span className="block overflow-hidden pb-1">
@@ -98,8 +98,8 @@ export const InteractiveHero: React.FC = () => {
                 transition={{ duration: 0.85, delay: 0.14, ease: EASE }}
                 className="block text-lime-gradient"
               >
-                <span className="font-accent italic font-normal text-[1.08em] pr-2">Bend</span>
-                Space
+                <span className="font-accent italic font-normal text-[1.08em] pr-2">Built</span>
+                to Play
               </motion.span>
             </span>
             <span className="block overflow-hidden pb-2">
@@ -109,9 +109,9 @@ export const InteractiveHero: React.FC = () => {
                 transition={{ duration: 0.85, delay: 0.22, ease: EASE }}
                 className="flex flex-wrap items-baseline gap-3"
               >
-                <span>&amp; Light.</span>
+                <span>With.</span>
                 <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#FF4FA3] text-[#FFFFFF] text-[12px] font-bold tracking-[0.16em] uppercase -translate-y-2 align-middle">
-                  Live 3D
+                  12 Categories
                 </span>
               </motion.span>
             </span>
@@ -123,7 +123,7 @@ export const InteractiveHero: React.FC = () => {
             transition={{ duration: 0.75, delay: 0.34, ease: EASE }}
             className="text-[15px] md:text-[17px] leading-[1.68] text-[#E9E2FF]/85 font-light max-w-lg"
           >
-            Spin our real-time 3D sculpture, drag studio objects across the digital playground, and explore handcrafted ceramics, brass lighting, linen &amp; leather in motion.
+            Spin our real-time 3D WebGL core, drag floating smartphones, laptops &amp; audio gear, compare specs side-by-side, and shop flagship electronics in INR.
           </motion.p>
 
           <motion.div
@@ -161,16 +161,16 @@ export const InteractiveHero: React.FC = () => {
             className="pt-6 border-t border-[#E9E2FF]/15 flex flex-wrap gap-8 text-[12px]"
           >
             <div>
-              <p className="font-display text-[24px] font-bold text-[#FFFFFF] tabular-nums leading-none">3D</p>
-              <p className="text-[#E9E2FF]/65 text-[11px] mt-1">WebGL Sculpture Stage</p>
+              <p className="font-display text-[24px] font-bold text-[#FFFFFF] tabular-nums leading-none">12</p>
+              <p className="text-[#E9E2FF]/65 text-[11px] mt-1">Tech Categories</p>
             </div>
             <div>
-              <p className="font-display text-[24px] font-bold text-[#C5F85C] tabular-nums leading-none">08</p>
-              <p className="text-[#E9E2FF]/65 text-[11px] mt-1">Limited Studio Pieces</p>
+              <p className="font-display text-[24px] font-bold text-[#C5F85C] tabular-nums leading-none">₹</p>
+              <p className="text-[#E9E2FF]/65 text-[11px] mt-1">INR Transparent Pricing</p>
             </div>
             <div>
-              <p className="font-display text-[24px] font-bold text-[#FF4FA3] tabular-nums leading-none">60fps</p>
-              <p className="text-[#E9E2FF]/65 text-[11px] mt-1">Spring Motion Physics</p>
+              <p className="font-display text-[24px] font-bold text-[#FF4FA3] tabular-nums leading-none">100%</p>
+              <p className="text-[#E9E2FF]/65 text-[11px] mt-1">Official Brand Warranty</p>
             </div>
           </motion.div>
         </motion.div>
@@ -208,13 +208,13 @@ export const InteractiveHero: React.FC = () => {
           </div>
 
           {/* Floating Product Plate 1 */}
-          {vase && (
+          {phone && (
             <motion.div
               style={{ x: layer1X, y: layer1Y }}
               className="absolute top-8 left-0 sm:left-4 z-10 w-[132px] sm:w-[162px] lg:w-[178px]"
             >
               <FloatingProduct
-                product={vase}
+                product={phone}
                 amplitude={11}
                 duration={6.2}
                 baseRotate={-6}
@@ -227,13 +227,13 @@ export const InteractiveHero: React.FC = () => {
           )}
 
           {/* Floating Product Plate 2 */}
-          {lamp && (
+          {laptop && (
             <motion.div
               style={{ x: layer2X, y: layer2Y }}
               className="absolute bottom-6 right-0 sm:right-2 z-10 w-[138px] sm:w-[168px] lg:w-[186px]"
             >
               <FloatingProduct
-                product={lamp}
+                product={laptop}
                 amplitude={13}
                 duration={7.4}
                 delay={0.6}
@@ -247,13 +247,13 @@ export const InteractiveHero: React.FC = () => {
           )}
 
           {/* Floating Product Plate 3 (tablet/desktop) */}
-          {candle && (
+          {audio && (
             <motion.div
               style={{ x: layer3X, y: layer3Y }}
               className="hidden sm:block absolute bottom-2 left-8 lg:left-14 z-10 w-[136px] lg:w-[150px]"
             >
               <FloatingProduct
-                product={candle}
+                product={audio}
                 amplitude={9}
                 duration={5.8}
                 delay={1.1}
@@ -292,14 +292,14 @@ export const InteractiveHero: React.FC = () => {
         <div className="flex whitespace-nowrap animate-marquee gap-10 text-[11px] font-semibold tracking-[0.22em] uppercase">
           {Array.from({ length: 2 }).map((_, loopIdx) => (
             <div key={loopIdx} className="flex items-center gap-10 shrink-0">
-              <span className="text-[#C5F85C]">● Interactive 3D Playground</span>
-              <span className="text-[#FFFFFF]">Wheel-Thrown Ceramics</span>
-              <span className="text-[#FF4FA3]">✦ Burnished Brass</span>
-              <span className="text-[#E9E2FF]">Washed Belgian Linen</span>
-              <span className="text-[#4263FF]">◆ Tuscan Saddle Hide</span>
+              <span className="text-[#C5F85C]">● Flagship Smartphones</span>
+              <span className="text-[#FFFFFF]">M4 Creator Laptops</span>
+              <span className="text-[#FF4FA3]">✦ Lossless ANC Audio</span>
+              <span className="text-[#E9E2FF]">4K 240Hz OLED Monitors</span>
+              <span className="text-[#4263FF]">◆ Mirrorless Cameras</span>
               <span className="text-[#FFFFFF]">No Payment Needed at Checkout</span>
-              <span className="text-[#C5F85C]">● Small-Batch Editions</span>
-              <span className="text-[#FF4FA3]">✦ Drag · Rotate · Explore</span>
+              <span className="text-[#C5F85C]">● Pro Gaming Gear</span>
+              <span className="text-[#FF4FA3]">✦ Smart Home &amp; Wearables</span>
             </div>
           ))}
         </div>

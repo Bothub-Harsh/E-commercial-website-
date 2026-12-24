@@ -14,13 +14,13 @@ export const StoryPage: React.FC = () => {
       <section className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-12 pt-16 md:pt-24 pb-16">
         <div className="max-w-3xl">
           <p className="text-[10px] tracking-[0.28em] uppercase text-[#B49A68] mb-4">
-            The Maison · Est. 1994
+            The Tech Lab · Est. 2021
           </p>
-          <h1 className="font-serif text-[46px] md:text-[66px] leading-[1.04] text-[#252522]">
-            Crafted for Rooms Meant to Outlast Trends
+          <h1 className="font-display font-bold text-[46px] md:text-[66px] leading-[1.02] text-[#171629]">
+            Built for Next-Gen Computing &amp; Sound
           </h1>
-          <p className="mt-6 text-[16px] leading-[1.8] text-[#656058] font-light max-w-2xl">
-            Harrow &amp; Vale began in Bloomsbury as an archive of honest domestic tools—turned brass sconces, thrown stoneware vessels, heavy Belgian flax, and vegetable-tanned travel goods. Thirty-two editions later, our mandate remains unchanged: fewer things, made with far deeper attention.
+          <p className="mt-6 text-[16px] leading-[1.8] text-[#5C5975] max-w-2xl">
+            Volt &amp; Core curates flagship smartphones, creator laptops, lossless headphones, cameras, gaming rigs, and Matter smart home hubs—paired with an interactive 3D playground and transparent INR pricing.
           </p>
         </div>
 
@@ -28,11 +28,11 @@ export const StoryPage: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.85, ease: EASE }}
-          className="mt-14 aspect-[16/9] max-h-[620px] overflow-hidden border border-[#DDD5C4] bg-[#EDE6D7]"
+          className="mt-14 aspect-[16/9] max-h-[600px] overflow-hidden rounded-[28px] border border-[#E4E0F0] bg-[#171629]"
         >
           <img
-            src="/images/banner-craft.jpg"
-            alt="Ceramic workshop at Harrow & Vale partner studio"
+            src="/images/electronics/laptop-desk.jpg"
+            alt="Minimal modern electronics desk setup"
             className="w-full h-full object-cover"
           />
         </motion.div>
@@ -53,23 +53,23 @@ export const StoryPage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 border-t border-[#F8F5EF]/20 pt-10">
             <div>
               <span className="font-serif text-[28px] text-[#D9C7A3] tabular-nums">I.</span>
-              <h3 className="font-serif text-[28px] mt-2">Shigaraki Clay &amp; Porcelain</h3>
+              <h3 className="font-serif text-[28px] mt-2">Flagship Silicon &amp; OLED</h3>
               <p className="text-[13px] leading-[1.8] text-[#D5D1C8] mt-3 font-light">
-                Mineral-rich stoneware fired at high temperatures produces soft matte ivory glazes punctuated by natural iron flecks and watertight interiors.
+                3nm mobile processors, desktop M-series chips, and 240Hz WOLED panels curated directly from verified brand launches.
               </p>
             </div>
             <div>
               <span className="font-serif text-[28px] text-[#D9C7A3] tabular-nums">II.</span>
-              <h3 className="font-serif text-[28px] mt-2">Unlacquered Brass &amp; Bronze</h3>
+              <h3 className="font-serif text-[28px] mt-2">Lossless Acoustics &amp; Optics</h3>
               <p className="text-[13px] leading-[1.8] text-[#D5D1C8] mt-3 font-light">
-                We deliberately decline synthetic lacquer coatings. Over years of touch and shifting light, every lamp and taper holder acquires an unmistakable honeyed patina.
+                Adaptive noise-cancelling headphones, spatial smart hubs, and full-frame mirrorless cameras built for creators.
               </p>
             </div>
             <div>
               <span className="font-serif text-[28px] text-[#D9C7A3] tabular-nums">III.</span>
-              <h3 className="font-serif text-[28px] mt-2">Flax, Merino &amp; Saddle Hide</h3>
+              <h3 className="font-serif text-[28px] mt-2">Official India Warranty</h3>
               <p className="text-[13px] leading-[1.8] text-[#D5D1C8] mt-3 font-light">
-                Shuttle-loomed Kortrijk linen, traceable Scottish Border lambswool, and bark-tanned Tuscan hides selected for quiet drape and generational strength.
+                Every unit ships sealed with valid Indian manufacturer warranty, clear MRP savings, and insured express dispatch.
               </p>
             </div>
           </div>
@@ -81,8 +81,8 @@ export const StoryPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div className="lg:col-span-6 aspect-[3/2] overflow-hidden border border-[#DDD5C4] bg-[#EDE6D7]">
             <img
-              src="/images/editorial-living.jpg"
-              alt="Harrow & Vale London apartment interior"
+              src="/images/electronics/monitor.jpg"
+              alt="Modern developer and creator monitor setup"
               className="w-full h-full object-cover"
             />
           </div>
@@ -136,22 +136,22 @@ export const StoryPage: React.FC = () => {
           <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-10">
             {[
               {
-                city: 'London',
-                role: 'Flagship & Dispatch Desk',
-                addr: '24 Museum Street, Bloomsbury, WC1A 1JT',
-                hours: 'Mon–Sat · 10:00 – 18:30',
+                city: 'Bengaluru',
+                role: 'Flagship Experience Lab',
+                addr: '100ft Road, Indiranagar, Bengaluru 560038',
+                hours: 'Mon–Sun · 10:30 – 21:00',
               },
               {
-                city: 'Kyoto',
-                role: 'Ceramics & Tea Salon',
-                addr: '412 Nakagyo-ku, Teramachi-dori',
-                hours: 'Tue–Sun · 11:00 – 19:00',
+                city: 'Mumbai',
+                role: 'Audio & Camera Lounge',
+                addr: 'Pali Hill Road, Bandra West, Mumbai 400050',
+                hours: 'Mon–Sun · 11:00 – 21:00',
               },
               {
-                city: 'Milan',
-                role: 'Lighting & Leather Archive',
-                addr: 'Via Brera 28, Cortile Interno',
-                hours: 'By Appointment · Mon–Sat',
+                city: 'New Delhi',
+                role: 'Gaming & Express Hub',
+                addr: 'Greater Kailash II, New Delhi 110048',
+                hours: 'Mon–Sat · 10:30 – 20:30',
               },
             ].map((s) => (
               <div key={s.city} className="space-y-2 border-l border-[#B49A68] pl-5">

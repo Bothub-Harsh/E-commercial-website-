@@ -20,7 +20,7 @@ export const Footer: React.FC = () => {
               Interactive Design House
             </span>
             <p className="font-display font-bold text-[44px] sm:text-[64px] lg:text-[82px] leading-[0.9] tracking-[-0.04em] text-lime-gradient">
-              HARROW &amp; VALE
+              VOLT &amp; CORE
             </p>
           </div>
           <Link
@@ -35,17 +35,17 @@ export const Footer: React.FC = () => {
         <div className="py-14 grid grid-cols-1 md:grid-cols-12 gap-10 border-b border-[#E9E2FF]/15">
           <div className="md:col-span-4 space-y-4">
             <p className="text-[14px] text-[#E9E2FF]/75 leading-relaxed max-w-sm font-light">
-              A next-generation digital playground where real-time 3D sculpture meets small-batch ceramics, brass lighting, linen, and Tuscan leather.
+              A futuristic 3D electronics showroom featuring flagship smartphones, creator laptops, lossless audio, cameras, gaming gear, monitors, and smart home hardware.
             </p>
             <div className="flex flex-wrap gap-2 pt-2">
               <span className="px-3 py-1 rounded-full border border-[#E9E2FF]/20 text-[10px] tracking-[0.14em] uppercase text-[#C5F85C]">
-                London
+                Bengaluru
               </span>
               <span className="px-3 py-1 rounded-full border border-[#E9E2FF]/20 text-[10px] tracking-[0.14em] uppercase text-[#FF4FA3]">
-                Kyoto
+                Mumbai
               </span>
               <span className="px-3 py-1 rounded-full border border-[#E9E2FF]/20 text-[10px] tracking-[0.14em] uppercase text-[#8B5CF6]">
-                Milan
+                New Delhi
               </span>
             </div>
           </div>
@@ -54,11 +54,11 @@ export const Footer: React.FC = () => {
             <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#C5F85C] mb-4">
               Collections
             </p>
-            <ul className="space-y-2.5 text-[13px] text-[#E9E2FF]/80">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-[12px] text-[#E9E2FF]/80">
               {COLLECTIONS.map((col) => (
                 <li key={col.slug}>
                   <Link to={`/collections/${col.slug}`} className="hover:text-[#C5F85C] transition-colors">
-                    {col.name}
+                    {col.shortName}
                   </Link>
                 </li>
               ))}
@@ -82,8 +82,8 @@ export const Footer: React.FC = () => {
             <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#4263FF] mb-4">
               Direct Concierge
             </p>
-            <p>24 Museum Street, Bloomsbury, London</p>
-            <p>concierge@harrowandvale.com</p>
+            <p>100ft Road, Indiranagar, Bengaluru</p>
+            <p>support@voltandcore.in</p>
             <p className="text-[12px] text-[#C5F85C] pt-2">
               ✓ No payment gateway or card details required at checkout.
             </p>
@@ -91,7 +91,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#E9E2FF]/55">
-          <p>© {CURRENT_YEAR} Harrow &amp; Vale Studio. Built as an interactive digital playground.</p>
+          <p>© {CURRENT_YEAR} Volt &amp; Core Electronics. Built as an interactive 3D tech store.</p>
           <p>Three.js · Framer Motion · React 19</p>
         </div>
       </div>

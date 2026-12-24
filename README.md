@@ -1,10 +1,10 @@
 <div align="center">
 
-# HARROW & VALE
+# VOLT & CORE
 
-### Interactive 3D E-Commerce Playground & Admin Studio
+### Interactive 3D Electronics Store & Admin Studio
 
-*Spin a live 3D sculpture. Hold and drag products. Inspect every angle. Reserve orders without a payment gateway.*
+*Spin a live 3D WebGL core. Hold and drag floating smartphones, laptops & audio gear. Compare specs side-by-side. Shop in INR (₹) with zero payment-gateway friction.*
 
 [![React](https://img.shields.io/badge/React-19-4263FF?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5+-8B5CF6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -26,12 +26,14 @@
 
 | Question | Answer |
 | --- | --- |
-| **What is it?** | A bold, interactive 3D e-commerce website for ceramics, brass lighting, linen textiles, and leather goods |
-| **What makes it unique?** | Live **Three.js 3D hero**, **hold-and-drag product cards**, **Drag Playground**, **multi-view hotspot inspector**, and **zoom/pan galleries** |
+| **What is it?** | A bold, interactive 3D **electronics e-commerce store** spanning **12 tech categories** |
+| **Categories (12)** | Smartphones, Laptops, Tablets, Headphones & Earbuds, Smartwatches, Cameras, Gaming Accessories, Computer Accessories, Speakers, Smart Home, Monitors, Keyboards & Mice |
+| **What makes it unique?** | Live **Three.js 3D hero**, **hold-and-drag product cards**, **Drag Playground**, **multi-view hotspot inspector**, and **zoom/pan spec galleries** |
+| **Currency & Pricing** | **INR (`₹`)** with MRP strikethrough & automatic **`% OFF`** discount badges |
 | **Checkout type** | **Payment-free direct reservation** — delivery address only, zero card/gateway forms |
-| **Where is data saved?** | Browser **`localStorage`** via `StoreContext.tsx` (no backend server needed to run or deploy) |
-| **Promo code** | **`WELCOME10`** (10% off) · Free shipping over **$350** (editable in `/admin`) |
-| **Admin panel** | Built right in at **`/admin`** with live charts, product CRUD, orders & CSV export |
+| **Where is data saved?** | Browser **`localStorage`** (`volt_core_electronics_v1`) via `StoreContext.tsx` (no backend server required to run/deploy) |
+| **Promo code** | **`WELCOME10`** (10% off) · Free express shipping over **₹999** (editable in `/admin`) |
+| **Admin panel** | Built right in at **`/admin`** — electronics categories, brands, multi-image selector, specs editor, INR charts & CSV export |
 
 ---
 
@@ -199,7 +201,7 @@ Open:
 
 ## AWS Deployment Map
 
-Because **HARROW & VALE** builds to a static `dist/` folder, **no backend server is required**. Choose either AWS path:
+Because **VOLT & CORE** builds to a static `dist/` folder, **no backend server is required**. Choose either AWS path:
 
 ```mermaid
 flowchart LR
@@ -299,7 +301,7 @@ Right now all state is stored in `localStorage`. When you add a backend (e.g., N
 ```text
 public/
   favicon.svg
-  images/                    # 12 local studio & editorial JPG assets
+  images/                    # 18 local electronics JPG assets (public/images/electronics/)
 src/
   components/
     playground/              # 3D & interactive motion components

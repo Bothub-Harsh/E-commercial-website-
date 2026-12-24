@@ -6,17 +6,14 @@ import type { DeliveryAddress } from '../types';
 import { formatCurrency } from '../utils/format';
 
 const COUNTRIES = [
-  'United Kingdom',
+  'India',
   'United States',
-  'France',
-  'Italy',
-  'Denmark',
-  'Germany',
-  'Switzerland',
-  'Japan',
+  'United Kingdom',
+  'Singapore',
+  'UAE',
   'Canada',
   'Australia',
-  'India',
+  'Germany',
 ];
 
 export const CheckoutPage: React.FC = () => {
@@ -40,7 +37,7 @@ export const CheckoutPage: React.FC = () => {
     city: '',
     state: '',
     postalCode: '',
-    country: 'United Kingdom',
+    country: 'India',
     deliveryNotes: '',
     giftMessage: '',
   });

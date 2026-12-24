@@ -57,14 +57,20 @@ const ORDER_STATUSES: OrderStatus[] = [
 ];
 
 const STUDIO_IMAGES = [
-  { label: 'Fluted Vase', path: '/images/prod-vase.jpg' },
-  { label: 'Brass Lamp', path: '/images/prod-lamp.jpg' },
-  { label: 'Linen Throw', path: '/images/prod-linen.jpg' },
-  { label: 'Leather Weekender', path: '/images/prod-weekender.jpg' },
-  { label: 'Forest Candle', path: '/images/prod-candle.jpg' },
-  { label: 'Tea Service', path: '/images/prod-tea.jpg' },
-  { label: 'Bronze Tapers', path: '/images/prod-tapers.jpg' },
-  { label: 'Merino Blanket', path: '/images/prod-blanket.jpg' },
+  { label: 'Smartphone', path: '/images/electronics/smartphone.jpg' },
+  { label: 'Smartphone 2', path: '/images/electronics/smartphone-2.jpg' },
+  { label: 'Laptop', path: '/images/electronics/laptop.jpg' },
+  { label: 'Desk Setup', path: '/images/electronics/laptop-desk.jpg' },
+  { label: 'Tablet', path: '/images/electronics/tablet.jpg' },
+  { label: 'Headphones', path: '/images/electronics/headphones.jpg' },
+  { label: 'Earbuds', path: '/images/electronics/earbuds.jpg' },
+  { label: 'Smartwatch', path: '/images/electronics/smartwatch-2.jpg' },
+  { label: 'Camera', path: '/images/electronics/camera.jpg' },
+  { label: 'Gaming', path: '/images/electronics/gaming.jpg' },
+  { label: 'Speaker', path: '/images/electronics/speaker.jpg' },
+  { label: 'Smart Home', path: '/images/electronics/smarthome.jpg' },
+  { label: 'Monitor', path: '/images/electronics/monitor.jpg' },
+  { label: 'Keyboard', path: '/images/electronics/keyboard-2.jpg' },
 ];
 
 export const AdminDashboard: React.FC = () => {
@@ -106,33 +112,52 @@ export const AdminDashboard: React.FC = () => {
 
   // Product Form State
   const [formState, setFormState] = useState({
+    brand: 'Apple',
+    model: '',
     name: '',
     sku: '',
     subtitle: '',
-    collection: 'tableware-ceramics' as CollectionSlug,
-    price: '180',
+    collection: 'smartphones' as CollectionSlug,
+    price: '49999',
+    compareAtPrice: '54999',
     stock: '10',
-    origin: 'London, United Kingdom',
-    image: '/images/prod-vase.jpg',
+    warranty: '1 Year Manufacturer Warranty',
+    origin: 'India / Global',
+    selectedImages: ['/images/electronics/smartphone.jpg'] as string[],
     description: '',
-    badge: '' as '' | 'Best Seller' | 'New Arrival' | 'Limited Edition' | 'Atelier Classic',
-    finish: 'Warm Ivory Matte',
+    badge: 'New Launch' as '' | 'Best Seller' | 'New Launch' | 'Top Deal' | 'Trending' | 'Pro Pick',
+    finish: 'Midnight Black',
+    specs: [
+      { label: 'Processor', value: '' },
+      { label: 'RAM / Storage', value: '' },
+      { label: 'Display', value: '' },
+    ] as { label: string; value: string }[],
   });
 
   const openAddProductModal = () => {
     setEditingProduct(null);
     setFormState({
+      brand: '',
+      model: '',
       name: '',
-      sku: `HV-NEW-${Math.floor(100 + Math.random() * 899)}`,
+      sku: `VC-EL-${Math.floor(100 + Math.random() * 899)}`,
       subtitle: '',
-      collection: 'tableware-ceramics',
-      price: '180',
+      collection: 'smartphones',
+      price: '49999',
+      compareAtPrice: '59999',
       stock: '10',
-      origin: 'London, United Kingdom',
-      image: '/images/prod-vase.jpg',
+      warranty: '1 Year Manufacturer Warranty',
+      origin: 'India / Global',
+      selectedImages: ['/images/electronics/smartphone.jpg'],
       description: '',
-      badge: 'New Arrival',
-      finish: 'Warm Ivory Matte',
+      badge: 'New Launch',
+      finish: 'Midnight Black',
+      specs: [
+        { label: 'Processor', value: '' },
+        { label: 'RAM', value: '' },
+        { label: 'Storage', value: '' },
+        { label: 'Display', value: '' },
+      ],
     });
     setProductModalOpen(true);
   };
@@ -140,74 +165,104 @@ export const AdminDashboard: React.FC = () => {
   const openEditProductModal = (product: Product) => {
     setEditingProduct(product);
     setFormState({
+      brand: product.brand,
+      model: product.model,
       name: product.name,
       sku: product.sku,
       subtitle: product.subtitle,
       collection: product.collection,
       price: String(product.price),
+      compareAtPrice: product.compareAtPrice ? String(product.compareAtPrice) : '',
       stock: String(product.stock),
+      warranty: product.warranty,
       origin: product.origin,
-      image: product.images[0] ?? '/images/prod-vase.jpg',
+      selectedImages: product.images.length ? product.images : ['/images/electronics/smartphone.jpg'],
       description: product.description,
       badge: product.badge ?? '',
       finish: product.selectedDefaultFinish,
+      specs: product.specs.length ? product.specs : [{ label: 'Brand', value: product.brand }],
     });
     setProductModalOpen(true);
+  };
+
+  const toggleFormImage = (path: string) => {
+    setFormState((s) => {
+      const exists = s.selectedImages.includes(path);
+      if (exists && s.selectedImages.length === 1) return s;
+      return {
+        ...s,
+        selectedImages: exists
+          ? s.selectedImages.filter((i) => i !== path)
+          : [...s.selectedImages, path],
+      };
+    });
   };
 
   const handleSaveProduct = (e: React.FormEvent) => {
     e.preventDefault();
     const colObj = COLLECTIONS.find((c) => c.slug === formState.collection);
     const priceNum = Math.max(1, Number(formState.price) || 0);
+    const compareNum = formState.compareAtPrice ? Number(formState.compareAtPrice) : undefined;
     const stockNum = Math.max(0, Math.round(Number(formState.stock) || 0));
+    const cleanSpecs = formState.specs.filter((s) => s.label.trim() && s.value.trim());
 
     if (editingProduct) {
       updateProduct(editingProduct.id, {
+        brand: formState.brand.trim() || editingProduct.brand,
+        model: formState.model.trim() || editingProduct.model,
         name: formState.name.trim(),
         sku: formState.sku.trim(),
-        subtitle: formState.subtitle.trim() || 'Small-batch studio edition',
+        subtitle: formState.subtitle.trim() || editingProduct.subtitle,
         collection: formState.collection,
         collectionLabel: colObj?.name ?? editingProduct.collectionLabel,
         price: priceNum,
+        compareAtPrice: compareNum && compareNum > priceNum ? compareNum : undefined,
         stock: stockNum,
+        warranty: formState.warranty.trim() || editingProduct.warranty,
         origin: formState.origin.trim(),
-        images: [
-          formState.image.trim() || editingProduct.images[0],
-          ...editingProduct.images.slice(1),
-        ],
+        images: formState.selectedImages,
         description: formState.description.trim() || editingProduct.description,
         badge: formState.badge || undefined,
         selectedDefaultFinish: formState.finish.trim() || editingProduct.selectedDefaultFinish,
         finishes: editingProduct.finishes.includes(formState.finish.trim())
           ? editingProduct.finishes
           : [formState.finish.trim(), ...editingProduct.finishes],
+        specs: cleanSpecs.length ? cleanSpecs : editingProduct.specs,
       });
     } else {
       addProduct({
         sku: formState.sku.trim(),
-        slug: `${slugify(formState.name)}-${Math.floor(10 + Math.random() * 89)}`,
+        slug: `${slugify(formState.brand + '-' + formState.name)}-${Math.floor(10 + Math.random() * 89)}`,
+        brand: formState.brand.trim() || 'VoltLab',
+        model: formState.model.trim() || formState.sku.trim(),
         name: formState.name.trim(),
-        subtitle: formState.subtitle.trim() || 'Hand-finished seasonal studio edition',
+        subtitle: formState.subtitle.trim() || 'Flagship electronics edition',
         collection: formState.collection,
-        collectionLabel: colObj?.name ?? 'Tableware & Ceramics',
+        collectionLabel: colObj?.name ?? 'Smartphones',
         price: priceNum,
+        compareAtPrice: compareNum && compareNum > priceNum ? compareNum : undefined,
+        rating: 4.8,
+        reviewCount: 0,
         stock: stockNum,
-        origin: formState.origin.trim() || 'London, United Kingdom',
-        images: [formState.image.trim() || '/images/prod-vase.jpg', '/images/banner-story.jpg'],
+        warranty: formState.warranty.trim() || '1 Year Manufacturer Warranty',
+        origin: formState.origin.trim() || 'India',
+        images: formState.selectedImages,
+        highlights: cleanSpecs.slice(0, 3).map((s) => `${s.label}: ${s.value}`),
         description:
           formState.description.trim() ||
-          'Produced in small numbered batches for quiet domestic interiors.',
-        editorialNote: 'Packaged without plastic in archival linen-bound cartons.',
+          'Authentic electronics hardware backed by official manufacturer warranty.',
+        editorialNote: 'Insured pan-India express shipping.',
         badge: formState.badge || undefined,
         isBestSeller: formState.badge === 'Best Seller',
-        isNewArrival: formState.badge === 'New Arrival',
-        finishes: [formState.finish.trim() || 'Natural Finish'],
-        selectedDefaultFinish: formState.finish.trim() || 'Natural Finish',
-        care: 'Handle gently and wipe with a soft dry cloth.',
-        specs: [
-          { label: 'Origin', value: formState.origin.trim() || 'London, United Kingdom' },
-          { label: 'Edition', value: 'Seasonal small batch' },
-        ],
+        isNewArrival: formState.badge === 'New Launch',
+        isTopDeal: formState.badge === 'Top Deal',
+        isTrending: formState.badge === 'Trending',
+        finishes: [formState.finish.trim() || 'Midnight Black'],
+        selectedDefaultFinish: formState.finish.trim() || 'Midnight Black',
+        care: 'Follow official manufacturer safety and charging guidelines.',
+        specs: cleanSpecs.length
+          ? cleanSpecs
+          : [{ label: 'Brand', value: formState.brand.trim() || 'VoltLab' }],
       });
     }
     setProductModalOpen(false);
@@ -324,7 +379,7 @@ export const AdminDashboard: React.FC = () => {
 
   const handleExportOrders = () => {
     exportToCsv(
-      'harrow-vale-orders.csv',
+      'volt-core-orders.csv',
       orders.map((o) => ({
         OrderNumber: o.orderNumber,
         Date: formatDate(o.createdAt),
@@ -346,10 +401,10 @@ export const AdminDashboard: React.FC = () => {
         <div className="px-7 py-8 border-b border-[#F1EBDD]/10">
           <Link to="/" className="block group">
             <span className="font-serif text-[22px] tracking-[0.2em] text-[#F8F5EF] block leading-none">
-              HARROW <span className="text-[#B49A68]">&amp;</span> VALE
+              VOLT <span className="text-[#C5F85C]">&amp;</span> CORE
             </span>
             <span className="text-[9px] tracking-[0.26em] uppercase text-[#BFC5BE] block mt-2">
-              Atelier Administration
+              Electronics Admin
             </span>
           </Link>
         </div>
@@ -397,7 +452,7 @@ export const AdminDashboard: React.FC = () => {
             <ExternalLink className="w-3 h-3" strokeWidth={1.4} />
           </Link>
           <p className="text-[10px] text-[#9DA59C] text-center tracking-[0.08em]">
-            Bloomsbury Studio Desk
+            Bengaluru Dispatch Desk
           </p>
         </div>
       </aside>
@@ -421,7 +476,7 @@ export const AdminDashboard: React.FC = () => {
               className="fixed inset-y-0 left-0 w-72 bg-[#1D2E26] text-[#F1EBDD] flex flex-col"
             >
               <div className="px-6 py-6 flex items-center justify-between border-b border-[#F1EBDD]/10">
-                <span className="font-serif text-[20px] tracking-[0.2em]">HARROW &amp; VALE</span>
+                <span className="font-serif text-[20px] tracking-[0.2em]">VOLT &amp; CORE</span>
                 <button type="button" onClick={() => setSidebarOpen(false)} aria-label="Close menu">
                   <X className="w-5 h-5" strokeWidth={1.4} />
                 </button>
@@ -584,7 +639,7 @@ export const AdminDashboard: React.FC = () => {
                         Monthly Reservation Value
                       </h2>
                     </div>
-                    <span className="text-[11px] text-[#656058] tabular-nums">USD ($)</span>
+                    <span className="text-[11px] text-[#656058] tabular-nums">INR (₹)</span>
                   </div>
                   <div className="h-[260px] w-full">
                     <ResponsiveContainer width="100%" height="100%">
@@ -606,7 +661,7 @@ export const AdminDashboard: React.FC = () => {
                           axisLine={false}
                           tickLine={false}
                           tick={{ fill: '#656058', fontSize: 11 }}
-                          tickFormatter={(v) => `$${Math.round(v / 1000)}k`}
+                          tickFormatter={(v) => `₹${(v / 100000).toFixed(0)}L`}
                         />
                         <Tooltip
                           contentStyle={{
@@ -653,7 +708,7 @@ export const AdminDashboard: React.FC = () => {
                           axisLine={false}
                           tickLine={false}
                           tick={{ fill: '#656058', fontSize: 11 }}
-                          tickFormatter={(v) => `$${v}`}
+                          tickFormatter={(v) => `₹${Math.round(v / 1000)}k`}
                         />
                         <Tooltip
                           contentStyle={{
@@ -1040,7 +1095,7 @@ export const AdminDashboard: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label className="block text-[10px] tracking-[0.18em] uppercase text-[#656058] mb-2">
-                      Free Shipping Threshold (USD)
+                      Free Shipping Threshold (INR)
                     </label>
                     <input
                       type="number"
@@ -1052,7 +1107,7 @@ export const AdminDashboard: React.FC = () => {
                   </div>
                   <div>
                     <label className="block text-[10px] tracking-[0.18em] uppercase text-[#656058] mb-2">
-                      Standard Courier Fee (USD)
+                      Standard Courier Fee (INR)
                     </label>
                     <input
                       type="number"
@@ -1068,8 +1123,8 @@ export const AdminDashboard: React.FC = () => {
                   type="button"
                   onClick={() =>
                     updateSettings({
-                      complimentaryShippingThreshold: Math.max(0, Number(thresholdDraft) || 350),
-                      standardShippingFee: Math.max(0, Number(shippingFeeDraft) || 25),
+                      complimentaryShippingThreshold: Math.max(0, Number(thresholdDraft) || 999),
+                      standardShippingFee: Math.max(0, Number(shippingFeeDraft) || 149),
                     })
                   }
                   className="px-7 py-3 bg-[#263C32] hover:bg-[#1D2E26] text-[#F8F5EF] text-[11px] tracking-[0.18em] uppercase transition-colors"
@@ -1099,7 +1154,7 @@ export const AdminDashboard: React.FC = () => {
                 <div className="bg-[#F1EBDD] border border-[#C9BFAA] p-7 space-y-3">
                   <h2 className="font-serif text-[22px] text-[#252522]">Archive Maintenance</h2>
                   <p className="text-[12px] text-[#656058] font-light leading-relaxed">
-                    Restore the original catalog of 8 signature pieces and 6 sample client orders in local storage.
+                    Restore the seeded catalog of 14 electronics products across 12 categories and sample INR orders in local storage.
                   </p>
                   <button
                     type="button"
@@ -1273,16 +1328,41 @@ export const AdminDashboard: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-[10px] tracking-[0.16em] uppercase text-[#656058] mb-1.5">
+                    Brand *
+                  </label>
+                  <input
+                    required
+                    type="text"
+                    value={formState.brand}
+                    onChange={(e) => setFormState((s) => ({ ...s, brand: e.target.value }))}
+                    placeholder="e.g. Apple, Sony, Samsung"
+                    className="w-full h-11 px-3.5 bg-[#FFFFFF] border border-[#C9BFAA] text-[13px] focus:border-[#4263FF] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] tracking-[0.16em] uppercase text-[#656058] mb-1.5">
+                    Model Number
+                  </label>
+                  <input
+                    type="text"
+                    value={formState.model}
+                    onChange={(e) => setFormState((s) => ({ ...s, model: e.target.value }))}
+                    placeholder="e.g. SM-S938B"
+                    className="w-full h-11 px-3.5 bg-[#FFFFFF] border border-[#C9BFAA] text-[13px] focus:border-[#4263FF] focus:outline-none"
+                  />
+                </div>
                 <div className="sm:col-span-2">
                   <label className="block text-[10px] tracking-[0.16em] uppercase text-[#656058] mb-1.5">
-                    Product Title *
+                    Product Name *
                   </label>
                   <input
                     required
                     type="text"
                     value={formState.name}
                     onChange={(e) => setFormState((s) => ({ ...s, name: e.target.value }))}
-                    className="w-full h-11 px-3.5 bg-[#FFFFFF] border border-[#C9BFAA] text-[13px] focus:border-[#263C32] focus:outline-none"
+                    className="w-full h-11 px-3.5 bg-[#FFFFFF] border border-[#C9BFAA] text-[13px] focus:border-[#4263FF] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -1294,19 +1374,19 @@ export const AdminDashboard: React.FC = () => {
                     type="text"
                     value={formState.sku}
                     onChange={(e) => setFormState((s) => ({ ...s, sku: e.target.value }))}
-                    className="w-full h-11 px-3.5 bg-[#FFFFFF] border border-[#C9BFAA] text-[13px] focus:border-[#263C32] focus:outline-none"
+                    className="w-full h-11 px-3.5 bg-[#FFFFFF] border border-[#C9BFAA] text-[13px] focus:border-[#4263FF] focus:outline-none"
                   />
                 </div>
                 <div>
                   <label className="block text-[10px] tracking-[0.16em] uppercase text-[#656058] mb-1.5">
-                    Collection
+                    Electronics Category
                   </label>
                   <select
                     value={formState.collection}
                     onChange={(e) =>
                       setFormState((s) => ({ ...s, collection: e.target.value as CollectionSlug }))
                     }
-                    className="w-full h-11 px-3.5 bg-[#FFFFFF] border border-[#C9BFAA] text-[13px] focus:border-[#263C32] focus:outline-none"
+                    className="w-full h-11 px-3.5 bg-[#FFFFFF] border border-[#C9BFAA] text-[13px] focus:border-[#4263FF] focus:outline-none"
                   >
                     {COLLECTIONS.map((c) => (
                       <option key={c.slug} value={c.slug}>{c.name}</option>
@@ -1315,7 +1395,7 @@ export const AdminDashboard: React.FC = () => {
                 </div>
                 <div>
                   <label className="block text-[10px] tracking-[0.16em] uppercase text-[#656058] mb-1.5">
-                    Price (USD) *
+                    Sale Price (INR ₹) *
                   </label>
                   <input
                     required
@@ -1323,7 +1403,19 @@ export const AdminDashboard: React.FC = () => {
                     min={1}
                     value={formState.price}
                     onChange={(e) => setFormState((s) => ({ ...s, price: e.target.value }))}
-                    className="w-full h-11 px-3.5 bg-[#FFFFFF] border border-[#C9BFAA] text-[13px] tabular-nums focus:border-[#263C32] focus:outline-none"
+                    className="w-full h-11 px-3.5 bg-[#FFFFFF] border border-[#C9BFAA] text-[13px] tabular-nums focus:border-[#4263FF] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] tracking-[0.16em] uppercase text-[#656058] mb-1.5">
+                    MRP / Compare Price (INR ₹)
+                  </label>
+                  <input
+                    type="number"
+                    min={0}
+                    value={formState.compareAtPrice}
+                    onChange={(e) => setFormState((s) => ({ ...s, compareAtPrice: e.target.value }))}
+                    className="w-full h-11 px-3.5 bg-[#FFFFFF] border border-[#C9BFAA] text-[13px] tabular-nums focus:border-[#4263FF] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -1336,7 +1428,7 @@ export const AdminDashboard: React.FC = () => {
                     min={0}
                     value={formState.stock}
                     onChange={(e) => setFormState((s) => ({ ...s, stock: e.target.value }))}
-                    className="w-full h-11 px-3.5 bg-[#FFFFFF] border border-[#C9BFAA] text-[13px] tabular-nums focus:border-[#263C32] focus:outline-none"
+                    className="w-full h-11 px-3.5 bg-[#FFFFFF] border border-[#C9BFAA] text-[13px] tabular-nums focus:border-[#4263FF] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -1351,57 +1443,125 @@ export const AdminDashboard: React.FC = () => {
                         badge: e.target.value as typeof formState.badge,
                       }))
                     }
-                    className="w-full h-11 px-3.5 bg-[#FFFFFF] border border-[#C9BFAA] text-[13px] focus:border-[#263C32] focus:outline-none"
+                    className="w-full h-11 px-3.5 bg-[#FFFFFF] border border-[#C9BFAA] text-[13px] focus:border-[#4263FF] focus:outline-none"
                   >
                     <option value="">None</option>
                     <option value="Best Seller">Best Seller</option>
-                    <option value="New Arrival">New Arrival</option>
-                    <option value="Limited Edition">Limited Edition</option>
-                    <option value="Atelier Classic">Atelier Classic</option>
+                    <option value="New Launch">New Launch</option>
+                    <option value="Top Deal">Top Deal</option>
+                    <option value="Trending">Trending</option>
+                    <option value="Pro Pick">Pro Pick</option>
                   </select>
-                </div>
-                <div>
-                  <label className="block text-[10px] tracking-[0.16em] uppercase text-[#656058] mb-1.5">
-                    Origin
-                  </label>
-                  <input
-                    type="text"
-                    value={formState.origin}
-                    onChange={(e) => setFormState((s) => ({ ...s, origin: e.target.value }))}
-                    className="w-full h-11 px-3.5 bg-[#FFFFFF] border border-[#C9BFAA] text-[13px] focus:border-[#263C32] focus:outline-none"
-                  />
                 </div>
                 <div className="sm:col-span-2">
                   <label className="block text-[10px] tracking-[0.16em] uppercase text-[#656058] mb-1.5">
-                    Studio Photography
+                    Product Images (Click to select multiple — {formState.selectedImages.length} chosen)
                   </label>
-                  <div className="flex flex-wrap gap-2 mb-2.5">
-                    {STUDIO_IMAGES.map((img) => (
-                      <button
-                        key={img.path}
-                        type="button"
-                        onClick={() => setFormState((s) => ({ ...s, image: img.path }))}
-                        className={`w-12 h-16 overflow-hidden border ${
-                          formState.image === img.path
-                            ? 'border-[#263C32] ring-1 ring-[#263C32]'
-                            : 'border-[#DDD5C4] opacity-70 hover:opacity-100'
-                        }`}
-                        title={img.label}
-                      >
-                        <img src={img.path} alt={img.label} className="w-full h-full object-cover" />
-                      </button>
-                    ))}
+                  <div className="flex flex-wrap gap-2">
+                    {STUDIO_IMAGES.map((img) => {
+                      const picked = formState.selectedImages.includes(img.path);
+                      return (
+                        <button
+                          key={img.path}
+                          type="button"
+                          onClick={() => toggleFormImage(img.path)}
+                          className={`w-12 h-14 overflow-hidden border-2 transition-all ${
+                            picked
+                              ? 'border-[#4263FF] ring-2 ring-[#4263FF]/30 scale-105'
+                              : 'border-[#DDD5C4] opacity-65 hover:opacity-100'
+                          }`}
+                          title={img.label}
+                        >
+                          <img src={img.path} alt={img.label} className="w-full h-full object-cover" />
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
                 <div className="sm:col-span-2">
                   <label className="block text-[10px] tracking-[0.16em] uppercase text-[#656058] mb-1.5">
-                    Editorial Subtitle
+                    Hardware Specifications
+                  </label>
+                  <div className="space-y-2">
+                    {formState.specs.map((spec, idx) => (
+                      <div key={idx} className="flex gap-2">
+                        <input
+                          type="text"
+                          value={spec.label}
+                          onChange={(e) =>
+                            setFormState((s) => ({
+                              ...s,
+                              specs: s.specs.map((item, i) =>
+                                i === idx ? { ...item, label: e.target.value } : item,
+                              ),
+                            }))
+                          }
+                          placeholder="Attribute (e.g. RAM)"
+                          className="w-2/5 h-9 px-3 bg-[#FFFFFF] border border-[#C9BFAA] text-[12px]"
+                        />
+                        <input
+                          type="text"
+                          value={spec.value}
+                          onChange={(e) =>
+                            setFormState((s) => ({
+                              ...s,
+                              specs: s.specs.map((item, i) =>
+                                i === idx ? { ...item, value: e.target.value } : item,
+                              ),
+                            }))
+                          }
+                          placeholder="Value (e.g. 16 GB LPDDR5X)"
+                          className="flex-1 h-9 px-3 bg-[#FFFFFF] border border-[#C9BFAA] text-[12px]"
+                        />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setFormState((s) => ({
+                              ...s,
+                              specs: s.specs.filter((_, i) => i !== idx),
+                            }))
+                          }
+                          aria-label="Remove spec row"
+                          className="px-2 text-[#858078] hover:text-[#7A342E]"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                      </div>
+                    ))}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setFormState((s) => ({
+                          ...s,
+                          specs: [...s.specs, { label: '', value: '' }],
+                        }))
+                      }
+                      className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#4263FF] hover:underline"
+                    >
+                      + Add Specification Row
+                    </button>
+                  </div>
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="block text-[10px] tracking-[0.16em] uppercase text-[#656058] mb-1.5">
+                    Warranty
+                  </label>
+                  <input
+                    type="text"
+                    value={formState.warranty}
+                    onChange={(e) => setFormState((s) => ({ ...s, warranty: e.target.value }))}
+                    className="w-full h-11 px-3.5 bg-[#FFFFFF] border border-[#C9BFAA] text-[13px]"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="block text-[10px] tracking-[0.16em] uppercase text-[#656058] mb-1.5">
+                    Short Spec Subtitle
                   </label>
                   <input
                     type="text"
                     value={formState.subtitle}
                     onChange={(e) => setFormState((s) => ({ ...s, subtitle: e.target.value }))}
-                    className="w-full h-11 px-3.5 bg-[#FFFFFF] border border-[#C9BFAA] text-[13px] focus:border-[#263C32] focus:outline-none"
+                    className="w-full h-11 px-3.5 bg-[#FFFFFF] border border-[#C9BFAA] text-[13px]"
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -1412,7 +1572,7 @@ export const AdminDashboard: React.FC = () => {
                     rows={3}
                     value={formState.description}
                     onChange={(e) => setFormState((s) => ({ ...s, description: e.target.value }))}
-                    className="w-full p-3.5 bg-[#FFFFFF] border border-[#C9BFAA] text-[13px] focus:border-[#263C32] focus:outline-none"
+                    className="w-full p-3.5 bg-[#FFFFFF] border border-[#C9BFAA] text-[13px]"
                   />
                 </div>
               </div>

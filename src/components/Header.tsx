@@ -98,10 +98,10 @@ export const Header: React.FC = () => {
 
               <Link to="/" className="flex items-center gap-2.5 group shrink-0">
                 <span className="w-8 h-8 rounded-[10px] bg-electric-gradient flex items-center justify-center text-[#FFFFFF] font-display font-bold text-[15px] shadow-[0_6px_18px_-4px_rgba(66,99,255,0.55)]">
-                  H
+                  V
                 </span>
                 <span className="font-display font-bold text-[19px] sm:text-[21px] tracking-[-0.03em] text-[#171629] group-hover:text-[#4263FF] transition-colors">
-                  HARROW<span className="text-[#FF4FA3]">&amp;</span>VALE
+                  VOLT<span className="text-[#FF4FA3]">&amp;</span>CORE
                 </span>
               </Link>
             </div>
@@ -248,23 +248,23 @@ export const Header: React.FC = () => {
                     ))}
                   </div>
 
-                  <div className="col-span-6 grid grid-cols-2 gap-4">
+                  <div className="col-span-6 grid grid-cols-3 gap-2.5 max-h-[340px] overflow-y-auto pr-1">
                     {COLLECTIONS.map((col) => (
                       <Link
                         key={col.slug}
                         to={`/collections/${col.slug}`}
-                        className="group flex items-center gap-3.5 p-2 rounded-[16px] hover:bg-[#F5F2FF] transition-colors"
+                        className="group flex items-center gap-2.5 p-1.5 rounded-[14px] hover:bg-[#F5F2FF] transition-colors"
                       >
                         <img
                           src={col.image}
                           alt={col.name}
-                          className="w-14 h-16 rounded-[12px] object-cover shrink-0 border border-[#E4E0F0]"
+                          className="w-11 h-12 rounded-[10px] object-cover shrink-0 border border-[#E4E0F0]"
                         />
-                        <div>
-                          <p className="font-display text-[15px] font-semibold text-[#171629] group-hover:text-[#4263FF]">
-                            {col.name}
+                        <div className="min-w-0">
+                          <p className="font-display text-[13px] font-semibold text-[#171629] group-hover:text-[#4263FF] truncate">
+                            {col.shortName}
                           </p>
-                          <p className="text-[11px] text-[#5C5975]">{col.itemCountLabel}</p>
+                          <p className="text-[10px] text-[#5C5975] truncate">{col.itemCountLabel}</p>
                         </div>
                       </Link>
                     ))}
@@ -319,7 +319,7 @@ export const Header: React.FC = () => {
             >
               <div className="h-[68px] px-6 flex items-center justify-between border-b border-[#E9E2FF]/15">
                 <span className="font-display font-bold text-[20px] tracking-[-0.02em]">
-                  HARROW<span className="text-[#FF4FA3]">&amp;</span>VALE
+                  VOLT<span className="text-[#FF4FA3]">&amp;</span>CORE
                 </span>
                 <button
                   type="button"

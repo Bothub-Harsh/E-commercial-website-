@@ -39,9 +39,9 @@ export const SearchOverlay: React.FC = () => {
     return products.filter(
       (p) =>
         p.name.toLowerCase().includes(q) ||
+        p.brand.toLowerCase().includes(q) ||
         p.subtitle.toLowerCase().includes(q) ||
         p.collectionLabel.toLowerCase().includes(q) ||
-        p.origin.toLowerCase().includes(q) ||
         p.description.toLowerCase().includes(q),
     );
   }, [products, query]);
@@ -95,7 +95,7 @@ export const SearchOverlay: React.FC = () => {
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search vessels, lighting, linen, leather..."
+                  placeholder="Search smartphones, laptops, Sony, Apple, gaming..."
                   className="w-full bg-transparent font-serif text-[26px] md:text-[34px] text-[#252522] placeholder:text-[#858078]/70 focus:outline-none"
                 />
                 {query && (
@@ -150,7 +150,7 @@ export const SearchOverlay: React.FC = () => {
                         No objects match &ldquo;{query}&rdquo;
                       </p>
                       <p className="text-[12px] text-[#656058] mt-1">
-                        Try searching for stoneware, brass, linen, wool, or Kyoto.
+                        Try searching for Apple, Sony, Samsung, 4K OLED, or mechanical keyboard.
                       </p>
                     </div>
                   ) : (

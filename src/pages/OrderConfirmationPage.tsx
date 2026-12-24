@@ -40,7 +40,7 @@ export const OrderConfirmationPage: React.FC = () => {
             Thank You, {order.address.fullName.split(' ')[0]}
           </h1>
           <p className="text-[14px] text-[#656058] mt-3 font-light max-w-md mx-auto leading-relaxed">
-            Your order has been received by our Bloomsbury studio desk. No payment was collected online; dispatch coordination details will follow at{' '}
+            Your order has been received by our Bengaluru express desk. No payment was collected online; dispatch coordination details will follow at{' '}
             <span className="text-[#252522]">{order.address.email}</span>.
           </p>
 

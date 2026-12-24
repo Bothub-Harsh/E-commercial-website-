@@ -1,9 +1,16 @@
 export type CollectionSlug =
-  | 'tableware-ceramics'
-  | 'lighting-brass'
-  | 'textiles-linen'
-  | 'leather-travel'
-  | 'apothecary-objects';
+  | 'smartphones'
+  | 'laptops'
+  | 'tablets'
+  | 'headphones-earbuds'
+  | 'smartwatches'
+  | 'cameras'
+  | 'gaming-accessories'
+  | 'computer-accessories'
+  | 'speakers'
+  | 'smart-home'
+  | 'monitors'
+  | 'keyboards-mice';
 
 export type AvailabilityStatus = 'in_stock' | 'low_stock' | 'made_to_order' | 'out_of_stock';
 
@@ -35,21 +42,29 @@ export interface Product {
   id: string;
   sku: string;
   slug: string;
+  brand: string;
+  model: string;
   name: string;
   subtitle: string;
   collection: CollectionSlug;
   collectionLabel: string;
-  price: number;
-  compareAtPrice?: number;
+  price: number; // INR
+  compareAtPrice?: number; // MRP in INR
+  rating: number;
+  reviewCount: number;
   description: string;
   editorialNote: string;
+  highlights: string[];
+  warranty: string;
   images: string[];
-  badge?: 'Best Seller' | 'New Arrival' | 'Limited Edition' | 'Atelier Classic';
+  badge?: 'Best Seller' | 'New Launch' | 'Top Deal' | 'Trending' | 'Pro Pick';
   isBestSeller?: boolean;
   isNewArrival?: boolean;
+  isTrending?: boolean;
+  isTopDeal?: boolean;
   stock: number;
   availability: AvailabilityStatus;
-  finishes: string[];
+  finishes: string[]; // Colors / variants
   selectedDefaultFinish: string;
   origin: string;
   care: string;
@@ -68,6 +83,7 @@ export interface CollectionInfo {
   image: string;
   itemCountLabel: string;
   layoutHint: 'tall' | 'wide' | 'standard';
+  accent: string;
 }
 
 export interface CartItem {
@@ -93,6 +109,7 @@ export interface DeliveryAddress {
 export interface OrderItemSnapshot {
   productId: string;
   sku: string;
+  brand?: string;
   name: string;
   collectionLabel: string;
   image: string;
