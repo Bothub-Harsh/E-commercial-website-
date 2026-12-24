@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F8F5EF;
+  --color-cream: #F1EBDD;
+  --color-sand: #E6DEC8;
+  --color-rule: #DDD5C4;
+  --color-rule-strong: #C9BFAA;
+  --color-charcoal: #252522;
+  --color-charcoal-soft: #3B3A35;
+  --color-forest: #263C32;
+  --color-forest-deep: #1D2E26;
+  --color-forest-light: #355245;
+  --color-gold: #B49A68;
+  --color-gold-soft: #C7B287;
+  --color-warm-grey: #858078;
+  --color-muted: #656058;
+  --color-danger: #7A342E;
+  --color-success: #2F5241;
+  --color-white: #FFFFFF;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #F8F5EF;
+    color: #252522;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #F8F5EF;
+    color: #252522;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid #263C32;
+    outline-offset: 2px;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle classic scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F1EBDD;
+}
+::-webkit-scrollbar-thumb {
+  background: #C9BFAA;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #858078;
+}
+
+/* Refined editorial skeleton shimmer */
+@keyframes hv-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    #EDE6D7 0%,
+    #F5F0E6 50%,
+    #EDE6D7 100%
+  );
+  background-size: 200% 100%;
+  animation: hv-shimmer 1.8s ease-in-out infinite;
+}
+
+/* Print receipt refinement */
+@media print {
+  header, nav, footer, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+  .print-only-clean {
+    border: none !important;
+    padding: 0 !important;
+  }
+}
