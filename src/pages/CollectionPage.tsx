@@ -32,35 +32,35 @@ export const CollectionPage: React.FC = () => {
   }
 
   return (
-    <div className="bg-[#F8F5EF]">
+    <div className="bg-[#FFFFFF]">
       {/* Collection Hero */}
-      <section className="bg-[#F1EBDD] border-b border-[#DDD5C4]">
+      <section className="bg-playground-mesh text-[#FFFFFF]">
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch">
           <div className="lg:col-span-7 px-6 md:px-10 lg:px-12 py-14 md:py-20 flex flex-col justify-between">
-            <nav aria-label="Breadcrumb" className="text-[10px] tracking-[0.2em] uppercase text-[#858078] flex items-center gap-2">
-              <Link to="/" className="hover:text-[#252522]">Home</Link>
+            <nav aria-label="Breadcrumb" className="text-[10px] tracking-[0.2em] uppercase text-[#E9E2FF]/70 flex items-center gap-2">
+              <Link to="/" className="hover:text-[#C5F85C]">Home</Link>
               <span>/</span>
-              <Link to="/shop" className="hover:text-[#252522]">Collections</Link>
+              <Link to="/shop" className="hover:text-[#C5F85C]">Collections</Link>
               <span>/</span>
-              <span className="text-[#252522]">{collection.shortName}</span>
+              <span className="text-[#C5F85C]">{collection.shortName}</span>
             </nav>
 
             <div className="my-10">
-              <p className="text-[10px] tracking-[0.26em] uppercase text-[#B49A68] mb-3">
+              <span className="inline-block px-3 py-1 rounded-full bg-[#C5F85C] text-[#171629] text-[10px] font-bold tracking-[0.18em] uppercase mb-4">
                 {collection.eyebrow}
-              </p>
-              <h1 className="font-serif text-[46px] md:text-[62px] leading-[1.04] text-[#252522]">
+              </span>
+              <h1 className="font-display font-bold text-[46px] md:text-[62px] leading-[1.0] text-[#FFFFFF]">
                 {collection.name}
               </h1>
-              <p className="text-[15px] text-[#3B3A35] font-light leading-[1.75] mt-5 max-w-xl">
+              <p className="text-[15px] text-[#E9E2FF]/85 font-light leading-[1.75] mt-5 max-w-xl">
                 {collection.description}
               </p>
-              <p className="text-[13px] text-[#656058] italic font-serif mt-4 max-w-lg text-[18px]">
+              <p className="font-accent italic text-[22px] text-[#C5F85C] mt-4 max-w-lg">
                 {collection.curatorialNote}
               </p>
             </div>
 
-            <div className="pt-5 border-t border-[#C9BFAA] flex items-center justify-between text-[11px] tracking-[0.16em] uppercase text-[#656058]">
+            <div className="pt-5 border-t border-[#E9E2FF]/20 flex items-center justify-between text-[11px] tracking-[0.16em] uppercase text-[#E9E2FF]/75">
               <span>{collectionProducts.length} Active Pieces</span>
               <span>Small-Batch Studio Edition</span>
             </div>

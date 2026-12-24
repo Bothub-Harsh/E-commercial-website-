@@ -93,25 +93,25 @@ export const ShopPage: React.FC = () => {
           : 'The Complete Archive';
 
   return (
-    <div className="bg-[#F8F5EF]">
+    <div className="bg-[#FFFFFF]">
       {/* Editorial Header */}
-      <section className="bg-[#F1EBDD] border-b border-[#DDD5C4] py-14 md:py-20">
+      <section className="relative bg-playground-mesh text-[#FFFFFF] py-14 md:py-20 overflow-hidden">
         <div className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-12">
-          <nav aria-label="Breadcrumb" className="text-[10px] tracking-[0.2em] uppercase text-[#858078] mb-5 flex items-center gap-2">
-            <Link to="/" className="hover:text-[#252522]">Home</Link>
+          <nav aria-label="Breadcrumb" className="text-[10px] tracking-[0.2em] uppercase text-[#E9E2FF]/70 mb-5 flex items-center gap-2">
+            <Link to="/" className="hover:text-[#C5F85C]">Home</Link>
             <span>/</span>
-            <span className="text-[#252522]">Archive</span>
+            <span className="text-[#C5F85C]">Archive</span>
           </nav>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <h1 className="font-serif text-[42px] md:text-[56px] leading-[1.05] text-[#252522]">
+              <h1 className="font-display font-bold text-[44px] md:text-[60px] leading-[1.0] text-[#FFFFFF]">
                 {pageHeading}
               </h1>
-              <p className="text-[14px] text-[#656058] mt-3 font-light max-w-xl leading-relaxed">
+              <p className="text-[14px] text-[#E9E2FF]/80 mt-3 font-light max-w-xl leading-relaxed">
                 Small-batch domestic pieces curated across stoneware, unlacquered brass lighting, washed flax, and Italian saddle leather.
               </p>
             </div>
-            <p className="text-[11px] tracking-[0.18em] uppercase text-[#656058] tabular-nums shrink-0">
+            <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#C5F85C] tabular-nums shrink-0">
               {filteredProducts.length} {filteredProducts.length === 1 ? 'Object' : 'Objects'}
             </p>
           </div>
@@ -119,16 +119,16 @@ export const ShopPage: React.FC = () => {
       </section>
 
       {/* Filter Toolbar */}
-      <section className="sticky top-[108px] md:top-[114px] z-30 bg-[#F8F5EF]/95 backdrop-blur-md border-b border-[#DDD5C4]">
+      <section className="sticky top-[108px] z-30 bg-[#FFFFFF]/95 backdrop-blur-xl border-b border-[#E4E0F0]">
         <div className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-12 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
             <button
               type="button"
               onClick={() => updateParam('category', 'all')}
-              className={`px-4 py-2 text-[10px] tracking-[0.16em] uppercase border whitespace-nowrap transition-colors ${
+              className={`px-4 py-2 rounded-full text-[10px] font-bold tracking-[0.14em] uppercase border whitespace-nowrap transition-colors ${
                 categoryParam === 'all'
-                  ? 'bg-[#263C32] text-[#F8F5EF] border-[#263C32]'
-                  : 'border-[#C9BFAA] text-[#252522] hover:border-[#252522]'
+                  ? 'bg-[#171629] text-[#C5F85C] border-[#171629]'
+                  : 'border-[#E4E0F0] text-[#171629] hover:border-[#4263FF]'
               }`}
             >
               All
@@ -138,10 +138,10 @@ export const ShopPage: React.FC = () => {
                 key={col.slug}
                 type="button"
                 onClick={() => updateParam('category', col.slug)}
-                className={`px-4 py-2 text-[10px] tracking-[0.16em] uppercase border whitespace-nowrap transition-colors ${
+                className={`px-4 py-2 rounded-full text-[10px] font-bold tracking-[0.14em] uppercase border whitespace-nowrap transition-colors ${
                   categoryParam === col.slug
-                    ? 'bg-[#263C32] text-[#F8F5EF] border-[#263C32]'
-                    : 'border-[#C9BFAA] text-[#252522] hover:border-[#252522]'
+                    ? 'bg-[#4263FF] text-[#FFFFFF] border-[#4263FF]'
+                    : 'border-[#E4E0F0] text-[#171629] hover:border-[#4263FF]'
                 }`}
               >
                 {col.shortName}

@@ -70,7 +70,7 @@ export const SearchOverlay: React.FC = () => {
             animate={{ y: 0 }}
             exit={{ y: '-100%' }}
             transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-0 top-0 bg-[#F8F5EF] border-b border-[#DDD5C4] max-h-[88vh] overflow-y-auto"
+            className="fixed inset-x-0 top-0 bg-[#FFFFFF]/96 backdrop-blur-xl border-b border-[#E4E0F0] max-h-[88vh] overflow-y-auto shadow-[0_32px_80px_-28px_rgba(23,22,41,0.3)]"
           >
             <div className="max-w-[1280px] mx-auto px-6 md:px-12 py-8 md:py-10">
               <div className="flex items-center justify-between mb-6">

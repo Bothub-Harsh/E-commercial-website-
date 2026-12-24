@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Minus, Plus, Trash2, ArrowRight, ShoppingBag, Tag, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { formatCurrency } from '../utils/format';
-import { MagneticButton } from '../components/showroom/MagneticButton';
+import { MagneticButton } from '../components/playground/MagneticButton';
 
 export const CartPage: React.FC = () => {
   const {
@@ -64,7 +64,7 @@ export const CartPage: React.FC = () => {
   }
 
   return (
-    <div className="bg-[#F8F5EF] py-14 md:py-20">
+    <div className="bg-[#FFFFFF] py-14 md:py-20">
       <div className="max-w-[1320px] mx-auto px-6 md:px-10 lg:px-12">
         <div className="pb-8 border-b border-[#DDD5C4] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
@@ -196,7 +196,7 @@ export const CartPage: React.FC = () => {
           </div>
 
           {/* Summary Sidebar */}
-          <aside className="lg:col-span-4 bg-[#F1EBDD] border border-[#DDD5C4] p-7 lg:sticky lg:top-[132px] space-y-6">
+          <aside className="lg:col-span-4 rounded-[26px] bg-[#F5F2FF] border border-[#E4E0F0] p-7 lg:sticky lg:top-[128px] space-y-6">
             <h2 className="font-serif text-[28px] text-[#252522] pb-4 border-b border-[#C9BFAA]">
               Order Summary
             </h2>
@@ -274,7 +274,7 @@ export const CartPage: React.FC = () => {
             <MagneticButton className="w-full">
               <Link
                 to="/checkout"
-                className="w-full h-13 py-4 bg-[#252522] hover:bg-[#263C32] text-[#F8F5EF] text-[11px] tracking-[0.2em] uppercase flex items-center justify-center gap-2 transition-colors"
+                className="w-full h-13 py-4 rounded-full bg-[#171629] hover:bg-[#4263FF] text-[#FFFFFF] text-[11px] font-bold tracking-[0.18em] uppercase flex items-center justify-center gap-2 transition-colors"
               >
                 Proceed to Checkout
                 <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />

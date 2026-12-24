@@ -67,7 +67,7 @@ const QuickViewInner: React.FC<{
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.985 }}
             transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full max-w-4xl bg-[#F8F5EF] border border-[#DDD5C4] grid grid-cols-1 md:grid-cols-12 max-h-[90vh] overflow-y-auto"
+            className="relative w-full max-w-4xl rounded-[28px] overflow-hidden bg-[#FFFFFF] border border-[#E4E0F0] grid grid-cols-1 md:grid-cols-12 max-h-[90vh] overflow-y-auto shadow-[0_40px_90px_-28px_rgba(23,22,41,0.45)]"
           >
             <button
               type="button"

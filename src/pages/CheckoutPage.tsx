@@ -101,7 +101,7 @@ export const CheckoutPage: React.FC = () => {
   }
 
   return (
-    <div className="bg-[#F8F5EF] py-12 md:py-18">
+    <div className="bg-[#FFFFFF] py-12 md:py-18">
       <div className="max-w-[1320px] mx-auto px-6 md:px-10 lg:px-12">
         <Link
           to="/cart"
@@ -334,7 +334,7 @@ export const CheckoutPage: React.FC = () => {
           </div>
 
           {/* Right Order Summary */}
-          <aside className="lg:col-span-5 bg-[#F1EBDD] border border-[#DDD5C4] p-7 md:p-8 lg:sticky lg:top-[132px] space-y-6">
+          <aside className="lg:col-span-5 rounded-[26px] bg-[#F5F2FF] border border-[#E4E0F0] p-7 md:p-8 lg:sticky lg:top-[128px] space-y-6">
             <h2 className="font-serif text-[28px] text-[#252522] pb-4 border-b border-[#C9BFAA]">
               Order Summary
             </h2>
@@ -400,7 +400,7 @@ export const CheckoutPage: React.FC = () => {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full h-14 bg-[#252522] hover:bg-[#263C32] disabled:bg-[#858078] text-[#F8F5EF] text-[11px] tracking-[0.22em] uppercase transition-colors flex items-center justify-center gap-2"
+              className="w-full h-14 rounded-full bg-[#171629] hover:bg-[#4263FF] disabled:bg-[#858078] text-[#FFFFFF] text-[11px] font-bold tracking-[0.18em] uppercase transition-colors flex items-center justify-center gap-2"
             >
               <Lock className="w-3.5 h-3.5" strokeWidth={1.4} />
               {submitting ? 'Confirming Order...' : `Confirm Order — ${formatCurrency(total)}`}

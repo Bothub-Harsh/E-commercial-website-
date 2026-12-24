@@ -340,9 +340,9 @@ export const AdminDashboard: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F5EF] text-[#252522] flex">
+    <div className="min-h-screen bg-[#F5F2FF] text-[#171629] flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex w-64 xl:w-[272px] shrink-0 bg-[#1D2E26] text-[#F1EBDD] flex-col sticky top-0 h-screen border-r border-[#263C32]">
+      <aside className="hidden lg:flex w-64 xl:w-[272px] shrink-0 bg-[#171629] text-[#E9E2FF] flex-col sticky top-0 h-screen border-r border-[#322F54]">
         <div className="px-7 py-8 border-b border-[#F1EBDD]/10">
           <Link to="/" className="block group">
             <span className="font-serif text-[22px] tracking-[0.2em] text-[#F8F5EF] block leading-none">
@@ -591,8 +591,8 @@ export const AdminDashboard: React.FC = () => {
                       <AreaChart data={REVENUE_HISTORY} margin={{ top: 10, right: 12, left: -8, bottom: 0 }}>
                         <defs>
                           <linearGradient id="hvForest" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#263C32" stopOpacity={0.22} />
-                            <stop offset="100%" stopColor="#263C32" stopOpacity={0.01} />
+                            <stop offset="0%" stopColor="#4263FF" stopOpacity={0.32} />
+                            <stop offset="100%" stopColor="#8B5CF6" stopOpacity={0.02} />
                           </linearGradient>
                         </defs>
                         <CartesianGrid strokeDasharray="2 4" stroke="#E5DEC9" vertical={false} />
@@ -621,8 +621,8 @@ export const AdminDashboard: React.FC = () => {
                         <Area
                           type="monotone"
                           dataKey="revenue"
-                          stroke="#263C32"
-                          strokeWidth={2}
+                          stroke="#4263FF"
+                          strokeWidth={2.5}
                           fill="url(#hvForest)"
                         />
                       </AreaChart>
@@ -665,7 +665,7 @@ export const AdminDashboard: React.FC = () => {
                           }}
                           formatter={(value) => [formatCurrency(Number(value ?? 0)), 'Value']}
                         />
-                        <Bar dataKey="value" fill="#B49A68" radius={[0, 0, 0, 0]} maxBarSize={42} />
+                        <Bar dataKey="value" fill="#8B5CF6" radius={[8, 8, 0, 0]} maxBarSize={42} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>

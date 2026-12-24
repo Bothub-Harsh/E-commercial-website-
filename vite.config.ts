@@ -5,12 +5,14 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: {
+    chunkSizeWarningLimit: 600,
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes('recharts')) return 'charts'
-          if (id.includes('framer-motion')) return 'motion'
-          if (id.includes('react-router-dom')) return 'router'
+          if (id.includes('node_modules/three')) return 'three'
+          if (id.includes('node_modules/recharts')) return 'charts'
+          if (id.includes('node_modules/framer-motion')) return 'motion'
+          if (id.includes('node_modules/react-router-dom')) return 'router'
         },
       },
     },

@@ -9,7 +9,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 export const StoryPage: React.FC = () => {
   return (
-    <div className="bg-[#F8F5EF]">
+    <div className="bg-[#FFFFFF]">
       {/* Opening Hero */}
       <section className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-12 pt-16 md:pt-24 pb-16">
         <div className="max-w-3xl">
@@ -39,7 +39,7 @@ export const StoryPage: React.FC = () => {
       </section>
 
       {/* Materials Triad */}
-      <section className="bg-[#263C32] text-[#F8F5EF] py-20 md:py-26">
+      <section className="bg-playground-mesh text-[#FFFFFF] py-20 md:py-26">
         <div className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-12">
           <div className="max-w-xl mb-14">
             <p className="text-[10px] tracking-[0.26em] uppercase text-[#D9C7A3] mb-3">

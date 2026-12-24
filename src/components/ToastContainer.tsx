@@ -16,28 +16,26 @@ export const ToastContainer: React.FC = () => {
         {toasts.map((toast) => (
           <motion.div
             key={toast.id}
-            initial={{ opacity: 0, y: 18, scale: 0.98 }}
+            initial={{ opacity: 0, y: 20, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.98 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-auto bg-[#252522] text-[#F8F5EF] border border-[#B49A68]/40 px-4 py-3.5 flex items-start gap-3"
+            exit={{ opacity: 0, y: 10, scale: 0.94 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-auto rounded-[18px] bg-[#171629] text-[#FFFFFF] border border-[#8B5CF6]/50 px-4 py-3.5 flex items-start gap-3 shadow-[0_20px_50px_-14px_rgba(66,99,255,0.45)]"
             role="status"
           >
-            <div className="mt-0.5 shrink-0">
-              {toast.tone === 'success' ? (
-                <Check className="w-4 h-4 text-[#B49A68]" strokeWidth={1.6} />
-              ) : toast.tone === 'warning' ? (
-                <AlertCircle className="w-4 h-4 text-[#B49A68]" strokeWidth={1.6} />
+            <div className="mt-0.5 shrink-0 w-6 h-6 rounded-full bg-[#C5F85C] text-[#171629] flex items-center justify-center">
+              {toast.tone === 'warning' ? (
+                <AlertCircle className="w-3.5 h-3.5" strokeWidth={2.2} />
               ) : (
-                <span className="block w-1.5 h-1.5 mt-1.5 bg-[#B49A68]" />
+                <Check className="w-3.5 h-3.5" strokeWidth={2.4} />
               )}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-[12px] tracking-[0.08em] uppercase font-medium text-[#F8F5EF]">
+              <p className="text-[12px] font-bold tracking-[0.06em] uppercase text-[#FFFFFF]">
                 {toast.title}
               </p>
               {toast.description && (
-                <p className="text-[12px] text-[#D7D0C2] mt-0.5 leading-snug truncate">
+                <p className="text-[12px] text-[#E9E2FF]/80 mt-0.5 leading-snug truncate">
                   {toast.description}
                 </p>
               )}
@@ -46,9 +44,9 @@ export const ToastContainer: React.FC = () => {
               type="button"
               onClick={() => dismissToast(toast.id)}
               aria-label="Dismiss notification"
-              className="text-[#A39B8F] hover:text-[#F8F5EF] transition-colors p-0.5"
+              className="text-[#E9E2FF]/60 hover:text-[#FFFFFF] transition-colors p-0.5"
             >
-              <X className="w-3.5 h-3.5" strokeWidth={1.5} />
+              <X className="w-4 h-4" strokeWidth={1.8} />
             </button>
           </motion.div>
         ))}

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { StoreProvider } from './context/StoreContext';
@@ -12,7 +12,10 @@ import { CheckoutPage } from './pages/CheckoutPage';
 import { OrderConfirmationPage } from './pages/OrderConfirmationPage';
 import { WishlistPage } from './pages/WishlistPage';
 import { StoryPage } from './pages/StoryPage';
-import { AdminDashboard } from './pages/AdminDashboard';
+
+const AdminDashboard = lazy(() =>
+  import('./pages/AdminDashboard').then((m) => ({ default: m.AdminDashboard })),
+);
 
 const ScrollManager: React.FC = () => {
   const { pathname } = useLocation();
@@ -29,7 +32,20 @@ export default function App() {
         <BrowserRouter>
           <ScrollManager />
           <Routes>
-            <Route path="/admin" element={<AdminDashboard />} />
+            <Route
+              path="/admin"
+              element={
+                <Suspense
+                  fallback={
+                    <div className="min-h-screen bg-[#171629] text-[#E9E2FF] flex items-center justify-center text-sm tracking-[0.14em] uppercase">
+                      Loading Admin Studio...
+                    </div>
+                  }
+                >
+                  <AdminDashboard />
+                </Suspense>
+              }
+            />
             <Route
               path="/"
               element={

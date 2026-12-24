@@ -55,8 +55,8 @@ export const CartDrawer: React.FC = () => {
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
-            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-y-0 right-0 w-full max-w-[440px] bg-[#F8F5EF] border-l border-[#DDD5C4] flex flex-col"
+            transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-y-0 right-0 w-full max-w-[440px] bg-[#FFFFFF] border-l border-[#E4E0F0] flex flex-col shadow-[-24px_0_70px_-24px_rgba(23,22,41,0.3)]"
           >
             {/* Top */}
             <div className="h-[70px] px-6 flex items-center justify-between border-b border-[#DDD5C4] shrink-0">
@@ -234,15 +234,15 @@ export const CartDrawer: React.FC = () => {
                   <Link
                     to="/checkout"
                     onClick={() => setCartOpen(false)}
-                    className="h-12 w-full bg-[#252522] hover:bg-[#263C32] text-[#F8F5EF] text-[11px] tracking-[0.18em] uppercase flex items-center justify-center gap-2 transition-colors"
+                    className="h-12 w-full rounded-full bg-[#171629] hover:bg-[#4263FF] text-[#FFFFFF] text-[11px] font-bold tracking-[0.16em] uppercase flex items-center justify-center gap-2 transition-colors"
                   >
                     Proceed to Checkout
-                    <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.8} />
                   </Link>
                   <Link
                     to="/cart"
                     onClick={() => setCartOpen(false)}
-                    className="h-10 w-full bg-transparent hover:bg-[#F8F5EF] text-[#252522] border border-[#C9BFAA] text-[10px] tracking-[0.18em] uppercase flex items-center justify-center transition-colors"
+                    className="h-10 w-full rounded-full bg-[#FFFFFF] hover:bg-[#E9E2FF] text-[#171629] border border-[#E4E0F0] text-[10px] font-bold tracking-[0.14em] uppercase flex items-center justify-center transition-colors"
                   >
                     View Full Shopping Bag
                   </Link>

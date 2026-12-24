@@ -1,45 +1,63 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { Sparkles, ArrowUpRight } from 'lucide-react';
 import { COLLECTIONS } from '../data/collections';
+import { AnimatedBackground } from './playground/AnimatedBackground';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-[#252522] text-[#F1EBDD] pt-20 pb-12 no-print">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-[#F1EBDD]/15">
-          {/* Brand Column */}
-          <div className="md:col-span-4 space-y-5">
-            <Link to="/" className="inline-block">
-              <span className="font-serif text-[30px] tracking-[0.22em] text-[#F8F5EF] block leading-none">
-                HARROW <span className="text-[#B49A68] font-light">&amp;</span> VALE
-              </span>
-              <span className="text-[9px] tracking-[0.34em] uppercase text-[#A6A096] block mt-2">
-                Established 1994 · Objects for Quiet Living
-              </span>
-            </Link>
-            <p className="text-[13px] text-[#C5BEB1] leading-relaxed font-light max-w-sm">
-              Architectural homeware, wheel-thrown ceramics, unlacquered brass lighting, and fine woven linens created in enduring dialogue with independent workshops.
-            </p>
-            <div className="w-12 h-[1px] bg-[#B49A68]/70" />
-            <p className="text-[11px] tracking-[0.12em] text-[#A6A096]">
-              London · Kyoto · Milan
+    <footer className="relative bg-[#171629] text-[#FFFFFF] pt-20 pb-12 overflow-hidden no-print">
+      <AnimatedBackground variant="midnight" interactiveGlow={false} />
+
+      <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-10 lg:px-12">
+        {/* Oversized wordmark banner */}
+        <div className="pb-14 border-b border-[#E9E2FF]/15 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div>
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C5F85C] text-[#171629] text-[10px] font-bold tracking-[0.16em] uppercase mb-4">
+              <Sparkles className="w-3 h-3" />
+              Interactive Design House
+            </span>
+            <p className="font-display font-bold text-[44px] sm:text-[64px] lg:text-[82px] leading-[0.9] tracking-[-0.04em] text-lime-gradient">
+              HARROW &amp; VALE
             </p>
           </div>
+          <Link
+            to="/shop"
+            className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-electric-gradient text-[#FFFFFF] text-[12px] font-bold tracking-[0.14em] uppercase hover:opacity-92 transition-opacity self-start lg:self-auto"
+          >
+            Explore All Drops
+            <ArrowUpRight className="w-4 h-4" strokeWidth={2} />
+          </Link>
+        </div>
 
-          {/* Collections */}
-          <div className="md:col-span-3 md:pl-6">
-            <p className="text-[10px] tracking-[0.22em] uppercase text-[#B49A68] mb-5">
+        <div className="py-14 grid grid-cols-1 md:grid-cols-12 gap-10 border-b border-[#E9E2FF]/15">
+          <div className="md:col-span-4 space-y-4">
+            <p className="text-[14px] text-[#E9E2FF]/75 leading-relaxed max-w-sm font-light">
+              A next-generation digital playground where real-time 3D sculpture meets small-batch ceramics, brass lighting, linen, and Tuscan leather.
+            </p>
+            <div className="flex flex-wrap gap-2 pt-2">
+              <span className="px-3 py-1 rounded-full border border-[#E9E2FF]/20 text-[10px] tracking-[0.14em] uppercase text-[#C5F85C]">
+                London
+              </span>
+              <span className="px-3 py-1 rounded-full border border-[#E9E2FF]/20 text-[10px] tracking-[0.14em] uppercase text-[#FF4FA3]">
+                Kyoto
+              </span>
+              <span className="px-3 py-1 rounded-full border border-[#E9E2FF]/20 text-[10px] tracking-[0.14em] uppercase text-[#8B5CF6]">
+                Milan
+              </span>
+            </div>
+          </div>
+
+          <div className="md:col-span-3">
+            <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#C5F85C] mb-4">
               Collections
             </p>
-            <ul className="space-y-3 text-[13px] font-light text-[#D9D3C7]">
+            <ul className="space-y-2.5 text-[13px] text-[#E9E2FF]/80">
               {COLLECTIONS.map((col) => (
                 <li key={col.slug}>
-                  <Link
-                    to={`/collections/${col.slug}`}
-                    className="hover:text-[#FFFFFF] transition-colors"
-                  >
+                  <Link to={`/collections/${col.slug}`} className="hover:text-[#C5F85C] transition-colors">
                     {col.name}
                   </Link>
                 </li>
@@ -47,75 +65,34 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Maison & Client Care */}
           <div className="md:col-span-2">
-            <p className="text-[10px] tracking-[0.22em] uppercase text-[#B49A68] mb-5">
-              Maison
+            <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#FF4FA3] mb-4">
+              Navigate
             </p>
-            <ul className="space-y-3 text-[13px] font-light text-[#D9D3C7]">
-              <li>
-                <Link to="/shop" className="hover:text-[#FFFFFF] transition-colors">
-                  All Objects
-                </Link>
-              </li>
-              <li>
-                <Link to="/story" className="hover:text-[#FFFFFF] transition-colors">
-                  Our Heritage
-                </Link>
-              </li>
-              <li>
-                <Link to="/wishlist" className="hover:text-[#FFFFFF] transition-colors">
-                  Saved Wishlist
-                </Link>
-              </li>
-              <li>
-                <Link to="/cart" className="hover:text-[#FFFFFF] transition-colors">
-                  Shopping Bag
-                </Link>
-              </li>
-              <li>
-                <Link to="/admin" className="hover:text-[#FFFFFF] transition-colors">
-                  Atelier Admin
-                </Link>
-              </li>
+            <ul className="space-y-2.5 text-[13px] text-[#E9E2FF]/80">
+              <li><Link to="/shop" className="hover:text-[#FFFFFF]">All Products</Link></li>
+              <li><Link to="/story" className="hover:text-[#FFFFFF]">Our Story</Link></li>
+              <li><Link to="/wishlist" className="hover:text-[#FFFFFF]">Wishlist</Link></li>
+              <li><Link to="/cart" className="hover:text-[#FFFFFF]">Shopping Bag</Link></li>
+              <li><Link to="/admin" className="hover:text-[#C5F85C]">Admin Studio</Link></li>
             </ul>
           </div>
 
-          {/* Studios */}
-          <div className="md:col-span-3">
-            <p className="text-[10px] tracking-[0.22em] uppercase text-[#B49A68] mb-5">
-              Showrooms
+          <div className="md:col-span-3 space-y-3 text-[13px] text-[#E9E2FF]/75">
+            <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#4263FF] mb-4">
+              Direct Concierge
             </p>
-            <div className="space-y-4 text-[12px] font-light text-[#C5BEB1] leading-relaxed">
-              <div>
-                <p className="text-[#F8F5EF] tracking-[0.06em] uppercase text-[10px] mb-0.5">
-                  London Flagship
-                </p>
-                <p>24 Museum Street, Bloomsbury, WC1A 1JT</p>
-              </div>
-              <div>
-                <p className="text-[#F8F5EF] tracking-[0.06em] uppercase text-[10px] mb-0.5">
-                  Kyoto Salon
-                </p>
-                <p>412 Nakagyo-ku, Teramachi-dori</p>
-              </div>
-              <div>
-                <p className="text-[#F8F5EF] tracking-[0.06em] uppercase text-[10px] mb-0.5">
-                  Concierge Desk
-                </p>
-                <p>concierge@harrowandvale.com</p>
-              </div>
-            </div>
+            <p>24 Museum Street, Bloomsbury, London</p>
+            <p>concierge@harrowandvale.com</p>
+            <p className="text-[12px] text-[#C5F85C] pt-2">
+              ✓ No payment gateway or card details required at checkout.
+            </p>
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#9E978C] tracking-[0.06em]">
-          <p>© {CURRENT_YEAR} Harrow &amp; Vale. All rights reserved.</p>
-          <div className="flex items-center gap-6">
-            <span>Direct Reservation Checkout — USD ($)</span>
-            <span className="hidden sm:inline text-[#B49A68]">•</span>
-            <span>Archival Packaging</span>
-          </div>
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#E9E2FF]/55">
+          <p>© {CURRENT_YEAR} Harrow &amp; Vale Studio. Built as an interactive digital playground.</p>
+          <p>Three.js · Framer Motion · React 19</p>
         </div>
       </div>
     </footer>

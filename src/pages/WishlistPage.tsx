@@ -9,7 +9,7 @@ export const WishlistPage: React.FC = () => {
   const savedProducts = products.filter((p) => wishlist.includes(p.id));
 
   return (
-    <div className="bg-[#F8F5EF] py-14 md:py-20">
+    <div className="bg-[#FFFFFF] py-14 md:py-20">
       <div className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-12">
         <div className="pb-8 border-b border-[#DDD5C4] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
@@ -28,7 +28,7 @@ export const WishlistPage: React.FC = () => {
                   addToCart(p.id, 1, p.selectedDefaultFinish, false),
                 );
               }}
-              className="px-6 py-3 bg-[#263C32] hover:bg-[#1D2E26] text-[#F8F5EF] text-[10px] tracking-[0.18em] uppercase transition-colors self-start sm:self-auto"
+              className="px-6 py-3 rounded-full bg-[#4263FF] hover:bg-[#171629] text-[#FFFFFF] text-[10px] font-bold tracking-[0.16em] uppercase transition-colors self-start sm:self-auto"
             >
               Add All to Bag ({savedProducts.length})
             </button>

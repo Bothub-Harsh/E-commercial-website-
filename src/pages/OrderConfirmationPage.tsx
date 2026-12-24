@@ -27,11 +27,11 @@ export const OrderConfirmationPage: React.FC = () => {
   }
 
   return (
-    <div className="bg-[#F8F5EF] py-14 md:py-22 px-6">
-      <div className="max-w-[820px] mx-auto bg-[#FFFFFF] border border-[#DDD5C4] p-8 md:p-14 print-only-clean">
-        <div className="text-center pb-10 border-b border-[#DDD5C4]">
-          <div className="w-12 h-12 mx-auto bg-[#263C32] text-[#F8F5EF] flex items-center justify-center mb-5">
-            <Check className="w-5 h-5 text-[#B49A68]" strokeWidth={1.6} />
+    <div className="bg-[#FFFFFF] py-14 md:py-22 px-6">
+      <div className="max-w-[820px] mx-auto rounded-[28px] bg-[#FFFFFF] border border-[#E4E0F0] p-8 md:p-14 print-only-clean shadow-[0_24px_70px_-30px_rgba(23,22,41,0.18)]">
+        <div className="text-center pb-10 border-b border-[#E4E0F0]">
+          <div className="w-14 h-14 mx-auto rounded-full bg-[#C5F85C] text-[#171629] flex items-center justify-center mb-5">
+            <Check className="w-6 h-6" strokeWidth={2.4} />
           </div>
           <p className="text-[10px] tracking-[0.26em] uppercase text-[#B49A68]">
             Order Confirmed
@@ -169,7 +169,7 @@ export const OrderConfirmationPage: React.FC = () => {
 
           <Link
             to="/shop"
-            className="px-7 py-3 bg-[#252522] hover:bg-[#263C32] text-[#F8F5EF] text-[10px] tracking-[0.18em] uppercase inline-flex items-center gap-2 transition-colors"
+            className="px-7 py-3 rounded-full bg-[#171629] hover:bg-[#4263FF] text-[#FFFFFF] text-[10px] font-bold tracking-[0.16em] uppercase inline-flex items-center gap-2 transition-colors"
           >
             Continue Shopping
             <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.4} />
